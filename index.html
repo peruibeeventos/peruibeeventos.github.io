@@ -1,0 +1,5525 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Agenda Peruíbe Eventos — o que tem hoje em Peruíbe</title>
+<meta name="description" content="Agenda centralizada de eventos de Peruíbe e do Litoral Sul: hoje, amanhã e fim de semana, com data, horário e local.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea:#07332e; --sea2:#0b4a41; --teal:#0e7c6b; --sun:#f59a23; --sun2:#ff7a1a;
+    --sand:#f7ecd9; --paper:#fffaf0; --ink:#12302b; --muted:#5c716b; --line:#e3d5ba;
+    --card:#fffdf7; --chip:#efe3cb; --free:#0e7c6b;
+    --shadow:0 10px 28px rgba(7,51,46,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --sea:#04211d; --sea2:#07332e; --teal:#2bb79b; --sun:#ffb03a; --sun2:#ff8a3d;
+      --sand:#0a2420; --paper:#0d2b26; --ink:#f2ead8; --muted:#a9beb6; --line:#1e453d;
+      --card:#10332d; --chip:#174239; --free:#2bb79b;
+      --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--sand); color:var(--ink);
+    font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{min-height:40px; cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+  /* ---------- topo / marca ---------- */
+  header.top{
+    background:linear-gradient(160deg,var(--sea) 0%,var(--sea2) 62%,#0d5c4d 100%);
+    color:#fdf6e7; position:relative; overflow:hidden;
+  }
+  header.top::after{
+    content:""; position:absolute; right:-90px; top:-90px; width:300px; height:300px;
+    border-radius:50%; background:radial-gradient(circle,rgba(245,154,35,.55),rgba(245,154,35,0) 68%);
+    pointer-events:none;
+  }
+  .brandbar{display:flex;align-items:center;gap:12px;padding:16px 0 4px;position:relative;z-index:1}
+  .logo{width:52px;height:52px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .brandname{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.04em;font-size:1.12rem;line-height:1.1}
+  .brandhandle{color:#ffd9a0;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;padding:2px 0}
+  .brandhandle:hover{text-decoration:underline}
+  .topnav{margin-left:auto;display:flex;gap:8px;position:relative;z-index:1}
+  .topnav a{
+    text-decoration:none;font-weight:600;font-size:.88rem;padding:9px 14px;border-radius:999px;
+    border:1.5px solid rgba(253,246,231,.45);color:#fdf6e7;display:inline-flex;align-items:center;min-height:40px;
+  }
+  .topnav a:hover{background:rgba(253,246,231,.14)}
+  @media (max-width:640px){
+    .brandbar{flex-wrap:wrap}
+    .topnav{margin-left:64px;width:100%}
+  }
+
+  .hero{padding:26px 0 30px;position:relative;z-index:1}
+  .hero h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:1.04;
+    font-size:clamp(2rem,6vw,3.4rem);margin:0 0 10px;max-width:15ch;
+  }
+  .hero h1 .hl{color:var(--sun)}
+  .hero p{margin:0;max-width:56ch;color:#e8f0e4;font-size:1.02rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .stat{
+    background:rgba(253,246,231,.1);border:1px solid rgba(253,246,231,.28);
+    border-radius:14px;padding:10px 16px;min-width:118px;
+    text-align:left;color:#fdf6e7;font:inherit;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,transform .15s ease;
+  }
+  .stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;display:block;line-height:1.1;color:#fff}
+  .stat span{font-size:.82rem;color:#d8e6da}
+  .stat .statgo{display:block;margin-top:6px;font-size:.8rem;font-weight:700;color:#ffd9a0}
+  .stat .statgo span{color:inherit;font-size:inherit}
+  .stat:hover{background:rgba(253,246,231,.18);border-color:var(--sun);transform:translateY(-2px)}
+  .stat:active{transform:translateY(0)}
+  .stat:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .stat.active{background:rgba(245,154,35,.24);border-color:var(--sun)}
+  .stat.active .statgo{color:var(--sun)}
+  @media (prefers-reduced-motion: reduce){ .stat{transition:none} .stat:hover{transform:none} }
+  #agenda:focus{outline:none}
+  .freshpill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    background:rgba(253,246,231,.1);border:1px solid rgba(253,246,231,.32);
+    border-radius:999px;padding:7px 15px;font-size:.88rem;font-weight:600;color:#e8f0e4;
+  }
+  .freshpill .dot{width:9px;height:9px;border-radius:50%;background:#3ddc97;flex:0 0 auto}
+  .freshpill.stale{background:rgba(245,154,35,.22);border-color:rgba(245,154,35,.75);color:#ffe9c4}
+  .freshpill.stale .dot{background:var(--sun)}
+  .stalebanner{
+    margin:18px 0 2px;border:1.5px solid var(--sun);border-radius:16px;
+    background:#fff3d6;color:#5c3a05;padding:14px 18px;font-size:.96rem;
+  }
+  .stalebanner b{font-family:"Bricolage Grotesque",sans-serif}
+  .stalebanner a{font-weight:700;color:#8a4d00}
+  @media (prefers-color-scheme: dark){
+    .stalebanner{background:#3a2a08;color:#ffe9c4}
+    .stalebanner a{color:var(--sun)}
+  }
+  .waves{display:block;width:100%;height:26px;margin-bottom:-1px}
+
+  /* ---------- busca + filtros ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;background:var(--sand);
+    padding:14px 0 10px;border-bottom:1px solid var(--line);
+  }
+  .searchrow{display:flex;gap:10px;align-items:center}
+  .searchbox{position:relative;flex:1}
+  .searchbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+  .searchbox input{
+    width:100%;min-height:46px;border-radius:999px;border:1.5px solid var(--line);
+    background:var(--card);color:var(--ink);padding:10px 16px 10px 42px;font-size:1rem;outline:none;
+  }
+  .searchbox input:focus{border-color:var(--teal)}
+  .savedcount{
+    display:none;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--sun2);
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;white-space:nowrap;
+  }
+  .savedcount.on{display:inline-flex}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;
+  }
+  .chip:hover{border-color:var(--teal)}
+  .chip.active{background:var(--sea2);border-color:var(--sea2);color:#fdf6e7}
+  @media (prefers-color-scheme: dark){ .chip.active{background:var(--sun);border-color:var(--sun);color:#23160a} }
+  .resultline{margin:14px 0 0;color:var(--muted);font-size:.92rem}
+  .resultline b{color:var(--ink)}
+
+  /* ---------- dias e cards ---------- */
+  main{padding:8px 0 40px}
+  .dayhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+  .dayhead h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;margin:0;font-weight:800}
+  .dayhead .when{
+    font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--sun);color:#2a1a05;border-radius:999px;padding:3px 11px;
+  }
+  .dayhead .when.alt{background:var(--chip);color:var(--muted)}
+  .dayhead .count{color:var(--muted);font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  @media (max-width:560px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left;padding:0;color:var(--ink);
+    width:100%;
+  }
+  .card:hover{transform:translateY(-2px)}
+  .card{transition:transform .15s ease}
+  @media (prefers-reduced-motion: reduce){ .card{transition:none} .card:hover{transform:none} html{scroll-behavior:auto} }
+  .art{position:relative;height:150px;flex:0 0 auto}
+  .art svg.scene{position:absolute;inset:0;width:100%;height:100%}
+  .datebadge{
+    position:absolute;left:14px;bottom:12px;background:#fffaf0;color:#12302b;border-radius:12px;
+    padding:5px 11px;text-align:center;line-height:1.05;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .datebadge b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.25rem;display:block}
+  .datebadge span{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6a35}
+  .freebadge{
+    position:absolute;right:14px;top:12px;background:var(--free);color:#fff;font-weight:700;
+    font-size:.8rem;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .citybadge{
+    position:absolute;left:14px;top:12px;background:rgba(7,51,46,.88);color:#fdf6e7;font-weight:700;
+    font-size:.78rem;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .citybadge.regiao{background:rgba(122,42,18,.9)}
+  .artbrand{
+    position:absolute;right:14px;bottom:12px;color:rgba(255,250,240,.92);font-size:.74rem;
+    font-weight:700;letter-spacing:.05em;text-shadow:0 1px 6px rgba(0,0,0,.5);
+  }
+  .cardbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .cardbody h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.22rem;line-height:1.2;margin:0;font-weight:700}
+  .meta{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.94rem}
+  .meta svg{flex:0 0 auto;opacity:.75}
+  .meta .time{font-weight:700;color:var(--ink)}
+  .note{font-size:.9rem;color:var(--muted);margin:0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .tag{background:var(--chip);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;color:var(--ink)}
+  .cardfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .see{font-weight:700;color:var(--teal);font-size:.94rem}
+  .heart{
+    border:1.5px solid var(--line);background:transparent;border-radius:999px;
+    width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
+  }
+  .heart.saved{color:var(--sun2);border-color:var(--sun2);background:rgba(255,122,26,.1)}
+  .heart svg{width:20px;height:20px}
+
+  .empty{
+    text-align:center;padding:56px 20px;color:var(--muted);
+    border:1.5px dashed var(--line);border-radius:20px;margin-top:28px;background:var(--card);
+  }
+  .empty h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--ink);margin:0 0 6px;font-size:1.3rem}
+  .empty button{
+    margin-top:14px;background:var(--sea2);color:#fdf6e7;border:none;border-radius:999px;
+    padding:10px 22px;font-weight:700;
+  }
+
+  /* ---------- rodapé ---------- */
+  footer{background:var(--sea);color:#e8f0e4;margin-top:10px}
+  .foot{padding:34px 0 40px;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between}
+  .foot .brandname{color:#fdf6e7}
+  .foot p{margin:8px 0 0;max-width:44ch;color:#c9dcd2;font-size:.94rem}
+  .footlinks{display:flex;flex-direction:column;gap:8px}
+  .footlinks a{
+    color:#fdf6e7;text-decoration:none;font-weight:600;padding:8px 0;min-height:36px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .footlinks a:hover{color:var(--sun)}
+  .fineprint{border-top:1px solid rgba(253,246,231,.18);padding:16px 0 22px;font-size:.86rem;color:#a9beb6}
+
+  /* ---------- detalhe ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(4,26,22,.62);z-index:50;display:none;
+    align-items:flex-end;justify-content:center;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow:auto;
+    border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.35);
+  }
+  @media (min-width:640px){
+    .overlay{align-items:center;padding:24px}
+    .sheet{border-radius:24px}
+  }
+  .sheet .art{height:190px}
+  .sheet .freebadge{right:68px}
+  .sheetbody{padding:20px 22px 26px}
+  .sheetbody h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.55rem;margin:0 0 12px;line-height:1.15}
+  .sheetbody .meta{font-size:1rem;margin-bottom:8px}
+  .sheetbody .desc{color:var(--muted);margin:12px 0 0}
+  .closebtn{
+    position:absolute;right:14px;top:12px;width:42px;height:42px;border-radius:50%;border:none;
+    background:rgba(255,250,240,.92);color:#12302b;font-size:1.15rem;font-weight:700;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .actions a,.actions button{
+    flex:1 1 150px;text-align:center;text-decoration:none;font-weight:700;border-radius:999px;
+    padding:12px 16px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:1.5px solid var(--line);background:transparent;color:var(--ink);
+  }
+  .actions .primary{background:var(--sun2);border-color:var(--sun2);color:#fff}
+  .actions .primary:hover{background:var(--sun)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandbar">
+      <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo Peruíbe Eventos: sol sobre o Redondo">
+        <circle cx="50" cy="50" r="50" fill="#f7ecd9"/>
+        <circle cx="50" cy="42" r="17" fill="#f59a23"/>
+        <g stroke="#f59a23" stroke-width="4" stroke-linecap="round">
+          <line x1="50" y1="12" x2="50" y2="19"/><line x1="26" y1="24" x2="31" y2="29"/>
+          <line x1="74" y1="24" x2="69" y2="29"/><line x1="18" y1="42" x2="25" y2="42"/>
+          <line x1="82" y1="42" x2="75" y2="42"/>
+        </g>
+        <path d="M8 66 Q34 44 56 58 Q78 70 92 62 L92 100 L8 100 Z" fill="#0b4a41"/>
+        <path d="M8 78 Q26 70 44 78 T80 78 T104 78 L104 100 L8 100 Z" fill="#0e7c6b"/>
+        <path d="M14 88 Q30 81 46 88 T78 88" fill="none" stroke="#f7ecd9" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="brandname">PERUÍBE EVENTOS</div>
+        <a class="brandhandle" href="https://www.instagram.com/peruibe.eventos/" target="_blank" rel="noopener">@peruibe.eventos</a>
+      </div>
+      <nav class="topnav" aria-label="Redes sociais">
+        <a href="https://www.instagram.com/peruibe.eventos/" target="_blank" rel="noopener">Instagram</a>
+        <a class="fb" href="https://www.facebook.com/profile.php?id=61597392427120" target="_blank" rel="noopener">Facebook</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <h1>O que tem pra <span class="hl">hoje</span> em Peruíbe?</h1>
+      <p>Todos os eventos de Peruíbe e da região num lugar só — data, horário e local, sem precisar caçar post em dezenas de perfis. A gente monitora os lugares e monta a agenda pra você só escolher onde ir.</p>
+      <div class="hero-stats">
+        <button type="button" class="stat" data-stat-filter="hoje" aria-pressed="false"><b id="statToday">–</b><span id="statTodayLabel">hoje</span><span class="statgo">Ver eventos <span aria-hidden="true">↓</span></span></button>
+        <button type="button" class="stat" data-stat-filter="fds" aria-pressed="false"><b id="statWeekend">–</b><span>no fim de semana</span><span class="statgo">Ver eventos <span aria-hidden="true">↓</span></span></button>
+        <button type="button" class="stat" data-stat-filter="tudo" aria-pressed="true"><b id="statWeek">–</b><span id="statWeekLabel">na agenda</span><span class="statgo">Ver eventos <span aria-hidden="true">↓</span></span></button>
+      </div>
+      <p class="freshpill" id="freshPill"><span class="dot" aria-hidden="true"></span><span id="freshText">Agenda atualizada hoje, 26 de dezembro de 2026</span></p>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 26" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 14 Q120 2 240 14 T480 14 T720 14 T960 14 T1200 14 T1440 14 L1440 26 L0 26 Z" fill="var(--sand)"/>
+  </svg>
+</header>
+
+<div class="wrap"><div class="stalebanner" id="staleBanner" role="alert" hidden></div></div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="searchrow">
+      <div class="searchbox">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input id="search" type="search" placeholder="Buscar evento, lugar ou cidade…" aria-label="Buscar evento ou lugar">
+      </div>
+      <span class="savedcount" id="savedCount" aria-live="polite"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar eventos"></div>
+    <p class="resultline" id="resultLine" aria-live="polite"></p>
+  </div>
+</div>
+
+<main class="wrap" id="agenda" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="brandname">PERUÍBE EVENTOS</div>
+      <p>Agenda de lazer de Peruíbe e do Litoral Sul, montada a partir do monitoramento dos lugares e da programação oficial. Instagram e Facebook anunciam; aqui fica tudo organizado pra consultar.</p>
+    </div>
+    <div class="footlinks">
+      <a href="https://www.instagram.com/peruibe.eventos/" target="_blank" rel="noopener">Instagram · @peruibe.eventos</a>
+      <a href="https://www.facebook.com/profile.php?id=61597392427120" target="_blank" rel="noopener">Facebook · Peruíbe Eventos</a>
+    </div>
+  </div>
+  <div class="wrap fineprint" id="fineprint">
+    Agenda atualizada em 26 de dezembro de 2026, com Peruíbe em destaque e a região (Praia Grande, Itanhaém, Guarujá e Santos) logo depois, dia a dia. Horários e locais podem mudar por chuva ou decisão do organizador — confira o perfil do lugar antes de sair.
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+var EVENTS = [
+  {
+    "id": "reefbreak-17",
+    "title": "Reefbreak",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "18h",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show de fim de tarde no quiosque.",
+    "desc": "Reefbreak se apresenta no Quiosque Stella Maris na quinta, às 18h.",
+    "scene": "show",
+    "start": "20261217T180000",
+    "source": "https://www.instagram.com/quiosquestellamaris/p/Dg8r6FOPvIH/",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "papai-noel",
+    "title": "Chegada do Papai Noel",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "19h",
+    "start": "20261217T190000",
+    "place": "Praça da Matriz",
+    "area": "Centro · Peruíbe",
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Adiado de quarta (16/12) por causa da chuva e confirmado para quinta.",
+    "desc": "A chegada do Papai Noel abre a programação de Natal na Praça da Matriz. Evento adiado de quarta-feira por causa da chuva e confirmado pela Prefeitura para esta quinta, às 19h.",
+    "scene": "natal",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "premio-vitrine",
+    "title": "Prêmio Além da Vitrine — edição de Natal",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "19h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Natal",
+      "Feira Criativa"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Edição de Natal da Feira Criativa DasMores.",
+    "desc": "O Prêmio Além da Vitrine, da Feira Criativa DasMores, faz sua edição de Natal no Calçadão do Chopp (Av. São João, 252), às 19h.",
+    "scene": "natal",
+    "start": "20261217T190000",
+    "source": "https://www.instagram.com/feiracriativa.dasmores/reel/DhDJ0vuhFby/",
+    "handle": "@feiracriativa.dasmores"
+  },
+  {
+    "id": "forro-caicara",
+    "title": "Forró Caiçara",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "20h",
+    "place": "Praiano Lounge",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Forró"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Forró no Praiano Lounge.",
+    "desc": "Forró Caiçara no Praiano Lounge (Av. Dr. Tancredo de Almeida Neves) na quinta, às 20h.",
+    "scene": "show",
+    "start": "20261217T200000",
+    "source": "https://www.instagram.com/praianolounge/reel/Dg-zfdYy3Nq/",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "ph-matheus-17",
+    "title": "PH & Matheus — Quintaneja",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "20h",
+    "place": "Maré",
+    "area": "Av. São João, 220 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Sertanejo"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Quintaneja no Maré.",
+    "desc": "PH & Matheus fazem a Quintaneja do Maré (Av. São João, 220) na quinta, às 20h.",
+    "scene": "show",
+    "start": "20261217T200000",
+    "source": "https://www.instagram.com/mare.peruibe/p/DhBZ3wPqOuI/",
+    "handle": "@mare.peruibe"
+  },
+  {
+    "id": "sandrinho",
+    "title": "Sandrinho — Brasilidades/MPB",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "20h",
+    "place": "Joaquim Bar",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "MPB"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Brasilidades e MPB no Joaquim Bar.",
+    "desc": "Sandrinho toca Brasilidades/MPB no Joaquim Bar na quinta, às 20h.",
+    "scene": "show",
+    "start": "20261217T200000",
+    "source": "https://www.instagram.com/joaquimbarperuibe/p/DhDdBzpRZM-/",
+    "handle": "@joaquimbarperuibe"
+  },
+  {
+    "id": "ugly-17",
+    "title": "Ugly Town Dogs",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "20h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Calçadão do Chopp.",
+    "desc": "Ugly Town Dogs no Calçadão do Chopp (Av. São João, 252) na quinta, a partir das 20h.",
+    "scene": "show",
+    "start": "20261217T200000",
+    "source": "https://www.instagram.com/calcadaodochopp252/p/DhA6dKdBJdP/",
+    "handle": "@calcadaodochopp252"
+  },
+  {
+    "id": "vila013-17",
+    "title": "Prazer A+ e Rafinha",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Vila 013 Bar",
+    "area": "Rua Euclides da Cunha, 171 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado na agenda do bar — confira o perfil.",
+    "desc": "Prazer A+ e Rafinha no Vila 013 Bar (Rua Euclides da Cunha, 171) na quinta. A agenda do bar não trazia o horário.",
+    "scene": "show",
+    "source": "https://www.instagram.com/vila013bar/p/Dg_VZw4RGBS/",
+    "handle": "@vila013bar"
+  },
+  {
+    "id": "pg-bazar",
+    "title": "Bazar de Natal",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "9h–16h",
+    "place": "Prefeitura de Praia Grande",
+    "area": "Av. Pres. Kennedy, 9000 · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Bazar"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Até 18/12, das 9h às 16h.",
+    "desc": "Bazar de Natal na Prefeitura de Praia Grande (Av. Pres. Kennedy, 9000), até 18/12, das 9h às 16h.",
+    "scene": "natal",
+    "start": "20261217T090000",
+    "endDate": "2026-12-18",
+    "source": "https://www.instagram.com/prefpraiagrande/p/Dg93wyFk6aR/",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "pg-jogos-teatrais",
+    "title": "Jogos Teatrais — Espaço Kids Forte",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "16h",
+    "place": "Espaço Kids Forte",
+    "area": "Av. Pres. Castelo Branco, 22403 · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Kids",
+      "Teatro"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Atividade infantil no Espaço Kids Forte.",
+    "desc": "Jogos Teatrais no Espaço Kids Forte (Av. Pres. Castelo Branco, 22403), Praia Grande, quinta às 16h.",
+    "scene": "coral",
+    "start": "20261217T160000",
+    "source": "https://www.instagram.com/prefpraiagrande/p/Dg-TO1nHBz2/",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "gua-natal-encantos",
+    "title": "Natal de Encantos",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "a partir das 18h",
+    "place": "Praça das Bandeiras / Praça 14 Bis",
+    "area": "Guarujá",
+    "city": "Guarujá",
+    "region": true,
+    "tags": [
+      "Natal"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "De 17 a 20/12, a partir das 18h.",
+    "desc": "Natal de Encantos do Guarujá, de 17 a 20/12 a partir das 18h, na Praça das Bandeiras / Praça 14 Bis.",
+    "scene": "natal",
+    "source": "https://www.instagram.com/guarujaprefeitura/p/DhB5vYdI4qJ/",
+    "handle": "@guarujaprefeitura",
+    "endDate": "2026-12-20"
+  },
+  {
+    "id": "pg-auto-17",
+    "title": "Auto de Natal 2026 “Vinde, Cantai!”",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "20h",
+    "place": "Teatro Serafim Gonzalez",
+    "area": "Palácio das Artes · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Teatro"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "No Palácio das Artes, 17, 18 e 19/12.",
+    "desc": "Auto de Natal 2026 “Vinde, Cantai!” no Teatro Serafim Gonzalez (Palácio das Artes), Praia Grande, às 20h. Também em 18 e 19/12.",
+    "scene": "natal",
+    "start": "20261217T200000",
+    "source": "https://www.instagram.com/palaciodasartespg/p/Dg5JrODHvRX/",
+    "handle": "@palaciodasartespg"
+  },
+  {
+    "id": "ita-natal-iluminado",
+    "title": "Natal Iluminado",
+    "date": "2026-12-17",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Centro Histórico",
+    "area": "Centro Histórico · Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Grátis"
+    ],
+    "cats": [
+      "natal",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Programação gratuita até 23/12 no Centro Histórico.",
+    "desc": "Natal Iluminado de Itanhaém, programação gratuita no Centro Histórico até 23/12. O post não trazia horários por dia.",
+    "scene": "natal",
+    "endDate": "2026-12-23",
+    "source": "https://www.instagram.com/prefeituradeitanhaem/p/DgxyRW6sYzh/",
+    "handle": "@prefeituradeitanhaem"
+  },
+  {
+    "id": "trihum-oasis-18",
+    "title": "Trihum Acústico",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "15h",
+    "place": "Quiosque Oasis 41",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Acústico",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Acústico na tarde de sexta no quiosque.",
+    "desc": "Trihum Acústico no Quiosque Oasis 41 na sexta, às 15h. Confira o @quiosqueoasis.",
+    "scene": "show",
+    "start": "20261218T150000",
+    "handle": "@quiosqueoasis"
+  },
+  {
+    "id": "camisa01-18",
+    "title": "Camisa 01",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "15h",
+    "place": "La Barca 24",
+    "area": "Av. Gov. Mário Covas Jr., 2470, Stella Maris · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show na tarde de sexta no La Barca 24.",
+    "desc": "Camisa 01 no La Barca 24 (Av. Gov. Mário Covas Jr., 2470, Stella Maris) na sexta, às 15h. Confira o @labarca.24.",
+    "scene": "show",
+    "start": "20261218T150000",
+    "handle": "@labarca.24"
+  },
+  {
+    "id": "sananda-farao-18",
+    "title": "Sunset com Sananda",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "16h",
+    "place": "Quiosque Faraó 36",
+    "area": "Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Sunset",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Sunset no Quiosque Faraó 36.",
+    "desc": "Sunset com Sananda no Quiosque Faraó 36 (Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe) na sexta, às 16h. Confira o @quiosquefarao36.",
+    "scene": "show",
+    "start": "20261218T160000",
+    "handle": "@quiosquefarao36"
+  },
+  {
+    "id": "cidade-baixa",
+    "title": "Banda Cidade Baixa — Happy Hour",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "17h30",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Happy Hour de sexta no quiosque.",
+    "desc": "Banda Cidade Baixa no Happy Hour do Quiosque Stella Maris na sexta, às 17h30.",
+    "scene": "show",
+    "start": "20261218T173000",
+    "source": "https://www.instagram.com/quiosquestellamaris/p/Dg8r6FOPvIH/",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "mercado-vivo-18",
+    "title": "Mercado Vivo — feira e show",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "17h30 · show às 20h",
+    "place": "Praça Flórida",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Feira",
+      "Música"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Feira a partir das 17h30, com show às 20h.",
+    "desc": "Mercado Vivo na Praça Flórida na sexta: feira a partir das 17h30 e show às 20h. Confira o @rolesperuibe.",
+    "scene": "show",
+    "start": "20261218T173000",
+    "handle": "@rolesperuibe"
+  },
+  {
+    "id": "samba-mileva",
+    "title": "Samba do Mi Leva",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "18h",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Samba no Praiano Lounge.",
+    "desc": "Samba do Mi Leva no Praiano Lounge (Quiosque 16) na sexta, às 18h.",
+    "scene": "show",
+    "start": "20261218T180000",
+    "source": "https://www.instagram.com/praianolounge/reel/Dg-zfdYy3Nq/",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "debora-tassinho-18",
+    "title": "Débora e Tassinho",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "19h",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Promoções"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show com promoções no Totem Beach Bar.",
+    "desc": "Débora e Tassinho no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador) na sexta, às 19h, com promoções. Confira o @totembeachbar.",
+    "scene": "show",
+    "start": "20261218T190000",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "elo-perdido-18",
+    "title": "O Elo Perdido, com Sérgio Kiss",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "19h30",
+    "place": "Casa do Caminho",
+    "area": "Rua Martin Afonso, 455, Vila Romar · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Teatro",
+      "Cultura"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Espetáculo com Sérgio Kiss na Casa do Caminho.",
+    "desc": "O Elo Perdido, com Sérgio Kiss, na Casa do Caminho (Rua Martin Afonso, 455, Vila Romar) na sexta, às 19h30. Confira o @casadocaminhoperuibe.",
+    "scene": "coral",
+    "start": "20261218T193000",
+    "handle": "@casadocaminhoperuibe"
+  },
+  {
+    "id": "alcateia",
+    "title": "Banda Alcateia",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Quintal dos Espettus",
+    "area": "Av. Padre Anchieta, 5301 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quintal dos Espettus.",
+    "desc": "Banda Alcateia no Quintal dos Espettus (Av. Padre Anchieta, 5301) na sexta, às 20h.",
+    "scene": "show",
+    "start": "20261218T200000",
+    "source": "https://www.instagram.com/quintaldosespettus/p/DgnKq9JgbHc/",
+    "handle": "@quintaldosespettus"
+  },
+  {
+    "id": "ugly-18",
+    "title": "Ugly Town Dogs",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Sexta Rock no Calçadão do Chopp.",
+    "desc": "Ugly Town Dogs na Sexta Rock do Calçadão do Chopp (Av. São João, 252), a partir das 20h.",
+    "scene": "show",
+    "start": "20261218T200000",
+    "source": "https://www.instagram.com/calcadaodochopp252/p/DhA6dKdBJdP/",
+    "handle": "@calcadaodochopp252"
+  },
+  {
+    "id": "catetos-joaquim-18",
+    "title": "Os Catetos",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Joaquim Bar",
+    "area": "Av. Padre Anchieta, 680 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Joaquim Bar.",
+    "desc": "Os Catetos no Joaquim Bar (Av. Padre Anchieta, 680) na sexta, às 20h. Confira o @joaquimbarperuibe.",
+    "scene": "show",
+    "start": "20261218T200000",
+    "handle": "@joaquimbarperuibe"
+  },
+  {
+    "id": "gerson-luiz-18",
+    "title": "Gerson Luiz",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Thalassa",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Thalassa.",
+    "desc": "Gerson Luiz no Thalassa na sexta, às 20h. Confira o @thalassaperuibe.",
+    "scene": "show",
+    "start": "20261218T200000",
+    "handle": "@thalassaperuibe"
+  },
+  {
+    "id": "filhos-do-soul-18",
+    "title": "Filhos do Soul",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Toca da Onça Cervejaria",
+    "area": "Av. 24 de Dezembro, 478, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Soul"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show na Toca da Onça Cervejaria.",
+    "desc": "Filhos do Soul na Toca da Onça Cervejaria (Av. 24 de Dezembro, 478, Centro) na sexta, às 20h. Confira o @tocadaoncacervejaria.",
+    "scene": "show",
+    "start": "20261218T200000",
+    "handle": "@tocadaoncacervejaria"
+  },
+  {
+    "id": "prazer-mare-18",
+    "title": "Roda de samba com Grupo Prazer A+",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h30",
+    "place": "Maré Praça de Alimentação",
+    "area": "Av. São João, 220 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Pagode"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Roda de samba no Maré.",
+    "desc": "Roda de samba com o Grupo Prazer A+ no Maré Praça de Alimentação (Av. São João, 220) na sexta, às 20h30.",
+    "scene": "show",
+    "start": "20261218T203000",
+    "source": "https://www.instagram.com/mare.peruibe/p/DhBZ3wPqOuI/",
+    "handle": "@mare.peruibe"
+  },
+  {
+    "id": "tom-gaspar",
+    "title": "Espaço Cultural Tom Gaspar e Rebeldes de Garagem",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h30",
+    "start": "20261218T203000",
+    "place": "Praça da Matriz",
+    "area": "Centro · Peruíbe",
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show na praça, na programação de fim de ano da cidade.",
+    "desc": "Noite de música na Praça da Matriz com o Espaço Cultural Tom Gaspar e a banda Rebeldes de Garagem, dentro da programação de fim de ano de Peruíbe.",
+    "scene": "show",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "round3-vikings-18",
+    "title": "Banda Round 3",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Entrada R$ 10.",
+    "desc": "Banda Round 3 no Vikings Pub Beer (Orla) na sexta, às 20h30. Entrada R$ 10. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261218T203000",
+    "handle": "@vikingspubbeer"
+  },
+  {
+    "id": "pagagin",
+    "title": "PagoGin Palco 360 com Prazer A+",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "21h",
+    "place": "Cannil Club",
+    "area": "Av. Gov. Mário Covas Jr., 799 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Pagode"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Mulher free; homem free até 23h37.",
+    "desc": "PagoGin Palco 360 com Prazer A+ no Cannil Club (Av. Gov. Mário Covas Jr., 799) na sexta, às 21h. Mulher free e homem free até 23h37.",
+    "scene": "show",
+    "start": "20261218T210000",
+    "source": "https://www.instagram.com/cannilclub/p/DhC6WjEER6T/",
+    "handle": "@cannilclub"
+  },
+  {
+    "id": "vila013-18",
+    "title": "Sexta Loka — Boteco do Coelho + Pedro Henrique e Matheus",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Vila 013 Bar",
+    "area": "Rua Euclides da Cunha, 171 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado na agenda do bar — confira o perfil @vila013bar.",
+    "desc": "Sexta Loka no Vila 013 Bar (Rua Euclides da Cunha, 171), com Boteco do Coelho + Pedro Henrique e Matheus. A agenda do bar não trazia o horário — confira o @vila013bar.",
+    "scene": "show",
+    "source": "https://www.instagram.com/vila013bar/p/Dg_VZw4RGBS/",
+    "handle": "@vila013bar"
+  },
+  {
+    "id": "coquetel-forro-18",
+    "title": "Coquetel do Forró",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Santo Caiçara",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Forró"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não divulgado — confira o perfil @santocaicara.bar.",
+    "desc": "Coquetel do Forró no Santo Caiçara na sexta. O horário não foi divulgado — confira o @santocaicara.bar.",
+    "scene": "show",
+    "handle": "@santocaicara.bar"
+  },
+  {
+    "id": "ugly-gioia-18",
+    "title": "Ugly Town Dogs — sunset",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "sunset · horário a confirmar",
+    "place": "Quiosque Gioia",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Sunset",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Sunset no Quiosque Gioia; horário exato a confirmar no perfil.",
+    "desc": "Ugly Town Dogs no sunset do Quiosque Gioia na sexta. O horário exato não foi divulgado — confira o @quiosque_gioia.",
+    "scene": "show",
+    "handle": "@quiosque_gioia"
+  },
+  {
+    "id": "san-aquario",
+    "title": "Reabertura do Aquário de Santos",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "12h–17h",
+    "place": "Aquário de Santos",
+    "area": "Ponta da Praia · Santos",
+    "city": "Santos",
+    "region": true,
+    "tags": [
+      "Passeio",
+      "Família"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Visitação das 12h às 17h na reabertura.",
+    "desc": "Reabertura do Aquário de Santos (Ponta da Praia), sexta com visitação das 12h às 17h.",
+    "scene": "iemanja",
+    "start": "20261218T120000",
+    "source": "https://www.instagram.com/santoscidade/p/DhBsNk0j-8f/",
+    "handle": "@santoscidade"
+  },
+  {
+    "id": "pg-manga",
+    "title": "Oficina de Mangá — Espaço Kids Forte",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "16h",
+    "place": "Espaço Kids Forte",
+    "area": "Av. Pres. Castelo Branco, 22403 · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Kids",
+      "Oficina"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Oficina infantil no Espaço Kids Forte.",
+    "desc": "Oficina de Mangá no Espaço Kids Forte (Av. Pres. Castelo Branco, 22403), Praia Grande, sexta às 16h.",
+    "scene": "coral",
+    "start": "20261218T160000",
+    "source": "https://www.instagram.com/prefpraiagrande/p/Dg-TO1nHBz2/",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "pg-coral-alecrim",
+    "title": "Coral Alecrim — Vila de Natal",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "18h",
+    "place": "Parque da Cidade",
+    "area": "Parque da Cidade · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Música",
+      "Coral",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Corais na Vila de Natal.",
+    "desc": "Coral Alecrim na Vila de Natal do Parque da Cidade, Praia Grande, sexta às 18h.",
+    "scene": "coral",
+    "start": "20261218T180000",
+    "source": "https://www.instagram.com/prefpraiagrande/p/DhA4AxBgSnM/",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "ita-trenzinho-18",
+    "title": "Trenzinho de Natal",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "19h–21h",
+    "place": "Praça Narciso de Andrade",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Trenzinho de Natal das 19h às 21h.",
+    "desc": "Trenzinho de Natal na Praça Narciso de Andrade, em Itanhaém, na sexta das 19h às 21h. Confira o @prefeituradeitanhaem.",
+    "scene": "parada",
+    "start": "20261218T190000",
+    "handle": "@prefeituradeitanhaem"
+  },
+  {
+    "id": "pg-auto-18",
+    "title": "Auto de Natal 2026 “Vinde, Cantai!”",
+    "date": "2026-12-18",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Teatro Serafim Gonzalez",
+    "area": "Palácio das Artes · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Teatro"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "No Palácio das Artes, 17, 18 e 19/12.",
+    "desc": "Auto de Natal 2026 “Vinde, Cantai!” no Teatro Serafim Gonzalez (Palácio das Artes), Praia Grande, às 20h.",
+    "scene": "natal",
+    "start": "20261218T200000",
+    "source": "https://www.instagram.com/palaciodasartespg/p/Dg5JrODHvRX/",
+    "handle": "@palaciodasartespg"
+  },
+  {
+    "id": "20w50",
+    "title": "20W50 — rock ao vivo",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "14h",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Rock ao vivo no sábado à tarde.",
+    "desc": "Rock ao vivo com a 20W50 no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420) no sábado, às 14h.",
+    "scene": "show",
+    "source": "https://www.instagram.com/quiosquealoha23/p/DhDBbRdIUju/",
+    "handle": "@quiosquealoha23",
+    "start": "20261219T140000"
+  },
+  {
+    "id": "4cilindros",
+    "title": "4 Cilindros",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "18h",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no sábado no quiosque.",
+    "desc": "4 Cilindros no Quiosque Stella Maris no sábado, às 18h.",
+    "scene": "show",
+    "start": "20261219T180000",
+    "source": "https://www.instagram.com/quiosquestellamaris/p/Dg8r6FOPvIH/",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "catetos",
+    "title": "Os Catetos",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "19h",
+    "place": "Praiano Lounge",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Praiano Lounge.",
+    "desc": "Os Catetos no Praiano Lounge no sábado, às 19h.",
+    "scene": "show",
+    "start": "20261219T190000",
+    "source": "https://www.instagram.com/praianolounge/reel/Dg-zfdYy3Nq/",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "4cilindros-totem-19",
+    "title": "Banda 4 Cilindros",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "19h",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Totem Beach Bar.",
+    "desc": "Banda 4 Cilindros no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador) no sábado, às 19h. Confira o @totembeachbar.",
+    "scene": "show",
+    "start": "20261219T190000",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "iemanja-sab",
+    "title": "13ª Festa de Iemanjá",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "start": "20261219T200000",
+    "place": "Praia das Ruínas",
+    "area": "Peruíbe",
+    "tags": [
+      "Cultura",
+      "Praia",
+      "Grátis"
+    ],
+    "cats": [
+      "gratis"
+    ],
+    "free": true,
+    "note": "Celebração gratuita na beira do mar.",
+    "desc": "A 13ª Festa de Iemanjá reúne a comunidade na Praia das Ruínas para celebrar a Rainha do Mar. Evento gratuito, ao ar livre, a partir das 20h.",
+    "scene": "iemanja",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "banda-lz",
+    "title": "Banda LZ",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Calçadão do Chopp.",
+    "desc": "Banda LZ no Calçadão do Chopp (Av. São João, 252) no sábado, a partir das 20h.",
+    "scene": "show",
+    "start": "20261219T200000",
+    "source": "https://www.instagram.com/calcadaodochopp252/p/DhA6dKdBJdP/",
+    "handle": "@calcadaodochopp252"
+  },
+  {
+    "id": "bruna-ricardi",
+    "title": "Bruna Ricardi",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Quintal dos Espettus",
+    "area": "Av. Padre Anchieta, 5301 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quintal dos Espettus.",
+    "desc": "Bruna Ricardi no Quintal dos Espettus (Av. Padre Anchieta, 5301) no sábado, às 20h.",
+    "scene": "show",
+    "start": "20261219T200000",
+    "source": "https://www.instagram.com/quintaldosespettus/p/DgnKq9JgbHc/",
+    "handle": "@quintaldosespettus"
+  },
+  {
+    "id": "coral-maranata",
+    "title": "Coral Maranata",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h30",
+    "start": "20261219T203000",
+    "place": "Praça da Matriz",
+    "area": "Centro · Peruíbe",
+    "tags": [
+      "Música",
+      "Coral",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Apresentação de coral na praça.",
+    "desc": "O Coral Maranata se apresenta na Praça da Matriz na noite de sábado, dentro da programação natalina da cidade.",
+    "scene": "coral",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "vikings-aniversario-19",
+    "title": "Aniversário de 1 ano do Vikings com Black Lilith",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock",
+      "Festa"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Festa de 1 ano do Vikings, com Black Lilith.",
+    "desc": "Aniversário de 1 ano do Vikings Pub Beer (Orla) no sábado, às 20h30, com Black Lilith. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261219T203000",
+    "handle": "@vikingspubbeer"
+  },
+  {
+    "id": "encontro-certo",
+    "title": "Encontro Certo",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "21h",
+    "place": "Maré",
+    "area": "Av. São João, 220 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Maré.",
+    "desc": "Encontro Certo no Maré (Av. São João, 220) no sábado, às 21h.",
+    "scene": "show",
+    "start": "20261219T210000",
+    "source": "https://www.instagram.com/mare.peruibe/p/DhBZ3wPqOuI/",
+    "handle": "@mare.peruibe"
+  },
+  {
+    "id": "cannilzeira-19",
+    "title": "Cannilzeira: Maluani, Blue Deejay e Dantas",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "21h",
+    "place": "Cannil Club",
+    "area": "Av. Gov. Mário Covas Jr., 799 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Festa"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Free até 23h.",
+    "desc": "Cannilzeira no Cannil Club (Av. Gov. Mário Covas Jr., 799) no sábado, às 21h, com Maluani, Blue Deejay e Dantas. Free até 23h. Confira o @cannilclub.",
+    "scene": "show",
+    "start": "20261219T210000",
+    "handle": "@cannilclub"
+  },
+  {
+    "id": "alternative-rock-19",
+    "title": "Alternative Rock Party — Especial The Cure, DJ DillJay",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "23h",
+    "place": "Paraíso dos Sets",
+    "area": "Guaraú · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock",
+      "Festa"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Especial The Cure com DJ DillJay, no Guaraú.",
+    "desc": "Alternative Rock Party, especial The Cure com DJ DillJay, no Paraíso dos Sets (Guaraú) no sábado, às 23h. Confira o @paraisodosets.",
+    "scene": "show",
+    "start": "20261219T230000",
+    "handle": "@paraisodosets"
+  },
+  {
+    "id": "mergulho-cobras",
+    "title": "Mergulho na Ilha das Cobras — última saída do ano",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Ilha das Cobras",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Passeio",
+      "Mar"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Última saída do ano; horário e reserva pelo perfil.",
+    "desc": "Última saída do ano para mergulho na Ilha das Cobras, no sábado. Horário e reserva pelo perfil @didolima.passeios.",
+    "scene": "iemanja",
+    "source": "https://www.instagram.com/didolima.passeios/reel/DgnmU0gBexg/",
+    "handle": "@didolima.passeios"
+  },
+  {
+    "id": "vila013-19",
+    "title": "Prazer A+ + Pedro Henrique e Matheus",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Vila 013 Bar",
+    "area": "Rua Euclides da Cunha, 171 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado na agenda do bar — confira o perfil.",
+    "desc": "Prazer A+ + Pedro Henrique e Matheus no Vila 013 Bar (Rua Euclides da Cunha, 171) no sábado. A agenda do bar não trazia o horário.",
+    "scene": "show",
+    "source": "https://www.instagram.com/vila013bar/p/Dg_VZw4RGBS/",
+    "handle": "@vila013bar"
+  },
+  {
+    "id": "feijoada-barao-19",
+    "title": "Feijoada no almoço",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "almoço · horário a confirmar",
+    "place": "Barão da Breja Restaurante",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Almoço"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Feijoada no almoço de sábado; horário a confirmar no perfil.",
+    "desc": "Feijoada no almoço de sábado no Barão da Breja Restaurante. O horário não foi divulgado — confira o @baraodabreja.restaurante.",
+    "scene": "gastro",
+    "handle": "@baraodabreja.restaurante"
+  },
+  {
+    "id": "pg-coral-sesap",
+    "title": "Coral SESAP — Vila de Natal",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "18h",
+    "place": "Parque da Cidade",
+    "area": "Parque da Cidade · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Música",
+      "Coral",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Corais na Vila de Natal.",
+    "desc": "Coral SESAP na Vila de Natal do Parque da Cidade, Praia Grande, sábado às 18h.",
+    "scene": "coral",
+    "start": "20261219T180000",
+    "source": "https://www.instagram.com/prefpraiagrande/p/DhA4AxBgSnM/",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "ita-trenzinho-19",
+    "title": "Trenzinho de Natal",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "19h–21h",
+    "place": "Praça Narciso de Andrade",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Trenzinho de Natal das 19h às 21h.",
+    "desc": "Trenzinho de Natal na Praça Narciso de Andrade, em Itanhaém, no sábado das 19h às 21h. Confira o @prefeituradeitanhaem.",
+    "scene": "parada",
+    "start": "20261219T190000",
+    "handle": "@prefeituradeitanhaem"
+  },
+  {
+    "id": "pg-auto-19",
+    "title": "Auto de Natal 2026 “Vinde, Cantai!”",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Teatro Serafim Gonzalez",
+    "area": "Palácio das Artes · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Teatro"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Última apresentação, no Palácio das Artes.",
+    "desc": "Auto de Natal 2026 “Vinde, Cantai!” no Teatro Serafim Gonzalez (Palácio das Artes), Praia Grande, às 20h — última apresentação.",
+    "scene": "natal",
+    "start": "20261219T200000",
+    "source": "https://www.instagram.com/palaciodasartespg/p/Dg5JrODHvRX/",
+    "handle": "@palaciodasartespg"
+  },
+  {
+    "id": "san-sinfonica",
+    "title": "Sinfônica Municipal + Coral Municipal",
+    "date": "2026-12-19",
+    "dayLabel": "Sábado",
+    "time": "20h30",
+    "place": "Igreja Sagrado Coração de Jesus",
+    "area": "Av. Bartolomeu de Gusmão, 114 · Santos",
+    "city": "Santos",
+    "region": true,
+    "tags": [
+      "Música",
+      "Coral"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Concerto na Igreja Sagrado Coração de Jesus.",
+    "desc": "Sinfônica Municipal + Coral Municipal de Santos na Igreja Sagrado Coração de Jesus (Av. Bartolomeu de Gusmão, 114), sábado às 20h30.",
+    "scene": "coral",
+    "start": "20261219T203000",
+    "source": "https://www.instagram.com/santoscidade/p/Dg8RHC5S0mH/",
+    "handle": "@santoscidade"
+  },
+  {
+    "id": "almoco-caicara-20",
+    "title": "Almoço Caiçara",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "12h–15h",
+    "place": "Casa Dona Neusa",
+    "area": "Rua Paulino Bento Silva, 418, Guaraú · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Almoço"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Almoço caiçara no Guaraú, das 12h às 15h.",
+    "desc": "Almoço Caiçara na Casa Dona Neusa (Rua Paulino Bento Silva, 418, Guaraú) no domingo, das 12h às 15h. Confira o @rolesperuibe.",
+    "scene": "gastro",
+    "start": "20261220T120000",
+    "handle": "@rolesperuibe"
+  },
+  {
+    "id": "samba-quadrado",
+    "title": "Samba Quadrado — ensaio aberto de Carnaval",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "14h",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Carnaval"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Ensaio aberto de Carnaval no domingo à tarde.",
+    "desc": "Samba Quadrado em ensaio aberto de Carnaval no Quiosque Stella Maris, domingo às 14h.",
+    "scene": "show",
+    "start": "20261220T140000",
+    "source": "https://www.instagram.com/quiosquestellamaris/p/Dg8r6FOPvIH/",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "gurvan",
+    "title": "Gurvan — rock ao vivo",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "a partir das 14h",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Rock ao vivo a partir das 14h no Quiosque Aloha 23.",
+    "desc": "Rock ao vivo com Gurvan no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420) no domingo, a partir das 14h. Confira o @quiosquealoha23.",
+    "scene": "show",
+    "source": "https://www.instagram.com/quiosquealoha23/p/DhDBbRdIUju/",
+    "handle": "@quiosquealoha23",
+    "start": "20261220T140000"
+  },
+  {
+    "id": "severinus-band-20",
+    "title": "Severinu's Band",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "16h",
+    "place": "Quiosque 18",
+    "area": "Av. Gov. Mário Covas Jr., 2170 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no domingo à tarde no Quiosque 18.",
+    "desc": "Severinu's Band no Quiosque 18 (Av. Gov. Mário Covas Jr., 2170) no domingo, às 16h. Confira o @ikigai_mio_18.",
+    "scene": "show",
+    "start": "20261220T160000",
+    "handle": "@ikigai_mio_18"
+  },
+  {
+    "id": "festa-branco-barao-20",
+    "title": "Festa do Branco",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "17h",
+    "place": "Barão da Breja",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Festa",
+      "Música"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Pulseira R$ 40. DJ Cleber 17h, Samba do Mi Leva 19h30, Grupo Façanha 21h30 e Unidos dos Morros 22h30.",
+    "desc": "Festa do Branco no Barão da Breja no domingo, a partir das 17h: DJ Cleber (17h), Samba do Mi Leva (19h30), Grupo Façanha (21h30) e Unidos dos Morros (22h30). Pulseira R$ 40. Confira o @santocaicara.bar.",
+    "scene": "show",
+    "start": "20261220T170000",
+    "handle": "@santocaicara.bar"
+  },
+  {
+    "id": "ugly-20",
+    "title": "Ugly Town Dogs",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "17h30",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no domingo no quiosque.",
+    "desc": "Ugly Town Dogs no Quiosque Stella Maris no domingo, às 17h30.",
+    "scene": "show",
+    "start": "20261220T173000",
+    "source": "https://www.instagram.com/quiosquestellamaris/p/Dg8r6FOPvIH/",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "prazer-mare-20",
+    "title": "Tardezinha do Maré com Grupo Prazer A+",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "18h30",
+    "place": "Maré",
+    "area": "Av. São João, 220 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Pagode"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Tardezinha de domingo no Maré, a partir das 18h30.",
+    "desc": "Tardezinha do Maré com o Grupo Prazer A+ no Maré (Av. São João, 220) no domingo, a partir das 18h30. Confira o @mare.peruibe.",
+    "scene": "show",
+    "start": "20261220T183000",
+    "handle": "@mare.peruibe"
+  },
+  {
+    "id": "louiz-ducasco",
+    "title": "Louiz DuCasco",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "19h",
+    "place": "Praiano Lounge",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Praiano Lounge.",
+    "desc": "Louiz DuCasco no Praiano Lounge no domingo, às 19h.",
+    "scene": "show",
+    "start": "20261220T190000",
+    "source": "https://www.instagram.com/praianolounge/reel/Dg-zfdYy3Nq/",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "iemanja-dom",
+    "title": "13ª Festa de Iemanjá",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "20h",
+    "start": "20261220T200000",
+    "place": "Praia das Ruínas",
+    "area": "Peruíbe",
+    "tags": [
+      "Cultura",
+      "Praia",
+      "Grátis"
+    ],
+    "cats": [
+      "gratis"
+    ],
+    "free": true,
+    "note": "Segunda noite da celebração gratuita na Praia das Ruínas.",
+    "desc": "A 13ª Festa de Iemanjá continua no domingo à noite na Praia das Ruínas, com celebração gratuita à beira do mar a partir das 20h.",
+    "scene": "iemanja",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "karaoke-roger",
+    "title": "Karaokê do Roger",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "20h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Karaokê",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Karaokê para fechar o domingo.",
+    "desc": "Karaokê do Roger no Calçadão do Chopp (Av. São João, 252) no domingo, a partir das 20h.",
+    "scene": "show",
+    "start": "20261220T200000",
+    "source": "https://www.instagram.com/calcadaodochopp252/p/DhA6dKdBJdP/",
+    "handle": "@calcadaodochopp252"
+  },
+  {
+    "id": "coral-dom",
+    "title": "Encontro de corais",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "20h30",
+    "start": "20261220T203000",
+    "place": "Praça da Matriz",
+    "area": "Centro · Peruíbe",
+    "tags": [
+      "Música",
+      "Coral",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Encontro de corais na Praça da Matriz, na programação oficial de Natal.",
+    "desc": "Encontro de corais na Praça da Matriz na noite de domingo, às 20h30, parte da programação oficial de Natal de Peruíbe.",
+    "scene": "coral",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "vila013-20",
+    "title": "Encontro Sertanejo",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Vila 013 Bar",
+    "area": "Rua Euclides da Cunha, 171 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Sertanejo"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado na agenda do bar — confira o perfil.",
+    "desc": "Encontro Sertanejo no Vila 013 Bar (Rua Euclides da Cunha, 171) no domingo. A agenda do bar não trazia o horário.",
+    "scene": "show",
+    "source": "https://www.instagram.com/vila013bar/p/Dg_VZw4RGBS/",
+    "handle": "@vila013bar"
+  },
+  {
+    "id": "ita-natal-solidario-20",
+    "title": "Natal Solidário",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "9h30–13h",
+    "place": "Praça do Gaivota",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Na Praça do Gaivota, das 9h30 às 13h.",
+    "desc": "Natal Solidário na Praça do Gaivota, em Itanhaém, no domingo das 9h30 às 13h. Confira o @prefeituradeitanhaem.",
+    "scene": "natal",
+    "start": "20261220T093000",
+    "handle": "@prefeituradeitanhaem"
+  },
+  {
+    "id": "ita-bazar-encantos-20",
+    "title": "Bazar Encantos",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "10h–19h",
+    "place": "Rotary Club",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Bazar"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Bazar no Rotary Club, das 10h às 19h.",
+    "desc": "Bazar Encantos no Rotary Club, em Itanhaém, no domingo das 10h às 19h.",
+    "scene": "natal",
+    "start": "20261220T100000"
+  },
+  {
+    "id": "luana-farol-20",
+    "title": "Luana Valquíria & DJ Rogerinho",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "12h",
+    "place": "Quiosque do Farol",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quiosque do Farol.",
+    "desc": "Luana Valquíria & DJ Rogerinho no Quiosque do Farol, em Itanhaém, no domingo às 12h. Confira o @quiosque_do_farol.",
+    "scene": "show",
+    "start": "20261220T120000",
+    "handle": "@quiosque_do_farol"
+  },
+  {
+    "id": "gua-farra",
+    "title": "Farra Infinita: Festa do Branco",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "15h",
+    "place": "Praça Horácio Lafer",
+    "area": "Enseada · Guarujá",
+    "city": "Guarujá",
+    "region": true,
+    "tags": [
+      "Festa",
+      "1 kg de alimento"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Entrada: 1 kg de alimento. Na Enseada.",
+    "desc": "Farra Infinita: Festa do Branco na Praça Horácio Lafer (Enseada), Guarujá, domingo às 15h. Entrada com 1 kg de alimento.",
+    "scene": "show",
+    "start": "20261220T150000",
+    "source": "https://www.instagram.com/cristianlano/reel/Dg-trl2NUwp/",
+    "handle": "@cristianlano"
+  },
+  {
+    "id": "pg-cantata-emanuel-20",
+    "title": "Cantata de Natal do Coral Emanuel",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "16h",
+    "place": "Teatro Serafim Gonzalez",
+    "area": "Palácio das Artes · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Música",
+      "Coral",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Entrada solidária: 1 item de higiene.",
+    "desc": "Cantata de Natal do Coral Emanuel no Teatro Serafim Gonzalez (Palácio das Artes), Praia Grande, domingo às 16h. Entrada solidária com 1 item de higiene. Confira o @prefpraiagrande.",
+    "scene": "coral",
+    "start": "20261220T160000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "ita-trenzinho-20",
+    "title": "Trenzinho de Natal",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "19h–21h",
+    "place": "Praça Narciso de Andrade",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Até 23/12, das 19h às 21h, com a Casa do Papai Noel no Centro Histórico.",
+    "desc": "Trenzinho de Natal na Praça Narciso de Andrade, em Itanhaém, até 23/12, das 19h às 21h. A Casa do Papai Noel fica no Centro Histórico/Pinacoteca, também até 23/12. Confira o @prefeituradeitanhaem.",
+    "scene": "parada",
+    "start": "20261220T190000",
+    "handle": "@prefeituradeitanhaem",
+    "endDate": "2026-12-23"
+  },
+  {
+    "id": "san-cantata-20",
+    "title": "Cantata e Parada de Natal",
+    "date": "2026-12-20",
+    "dayLabel": "Domingo",
+    "time": "Cantata 19h30 · Parada 20h",
+    "place": "Praça Mauá",
+    "area": "Praça Mauá · Santos",
+    "city": "Santos",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Parada"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Na Praça Mauá, 20 e 21/12.",
+    "desc": "Cantata e Parada de Natal na Praça Mauá, Santos: domingo Cantata às 19h30 e Parada às 20h.",
+    "scene": "parada",
+    "source": "https://www.instagram.com/santoscidade/p/Dg-wRswSTfh/",
+    "handle": "@santoscidade"
+  },
+  {
+    "id": "parada-natal",
+    "title": "Parada de Natal",
+    "date": "2026-12-21",
+    "dayLabel": "Segunda-feira",
+    "time": "a partir das 20h",
+    "start": "20261221T200000",
+    "place": "Parque Turístico Municipal",
+    "area": "Av. Mário Covas Júnior · Peruíbe",
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Feira de empreendedores e food trucks a partir das 18h; a Parada sai a partir das 20h.",
+    "desc": "A Parada de Natal leva o desfile natalino ao Parque Turístico Municipal (Av. Mário Covas Júnior) nesta segunda-feira, a partir das 20h, conforme a Prefeitura de Peruíbe. Antes, a partir das 18h, tem feira de empreendedores e food trucks na área de eventos do parque.",
+    "scene": "parada",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "san-tio-paulo",
+    "title": "Tio Paulo — Musical de Natal",
+    "date": "2026-12-21",
+    "dayLabel": "Segunda-feira",
+    "time": "18h e 19h30",
+    "place": "Praça Mauá",
+    "area": "Praça Mauá · Santos",
+    "city": "Santos",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Musical"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Duas sessões na Praça Mauá.",
+    "desc": "Tio Paulo – Musical de Natal na Praça Mauá, Santos, segunda em duas sessões: 18h e 19h30.",
+    "scene": "natal",
+    "start": "20261221T180000",
+    "source": "https://www.instagram.com/santoscidade/p/Dg8TaYsy0rV/",
+    "handle": "@santoscidade"
+  },
+  {
+    "id": "san-cantata-21",
+    "title": "Cantata e Parada de Natal",
+    "date": "2026-12-21",
+    "dayLabel": "Segunda-feira",
+    "time": "Cantata 18h30 · Parada 20h",
+    "place": "Praça Mauá",
+    "area": "Praça Mauá · Santos",
+    "city": "Santos",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Parada"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Na Praça Mauá, 20 e 21/12.",
+    "desc": "Cantata e Parada de Natal na Praça Mauá, Santos: segunda Cantata às 18h30 e Parada às 20h.",
+    "scene": "parada",
+    "source": "https://www.instagram.com/santoscidade/p/Dg-wRswSTfh/",
+    "handle": "@santoscidade"
+  },
+  {
+    "id": "ita-palhaços-21",
+    "title": "Doutores Palhaços",
+    "date": "2026-12-21",
+    "dayLabel": "Segunda-feira",
+    "time": "19h",
+    "place": "Teatro Eva Wilma",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Teatro"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "No Teatro Eva Wilma, 21 e 22/12.",
+    "desc": "Doutores Palhaços no Teatro Eva Wilma, Itanhaém, segunda às 19h. Também em 22/12.",
+    "scene": "coral",
+    "start": "20261221T190000",
+    "source": "https://www.instagram.com/prefeituradeitanhaem/p/DhDV8PcQMqY/",
+    "handle": "@prefeituradeitanhaem"
+  },
+  {
+    "id": "ita-casa-papai-noel-21",
+    "title": "Casa do Papai Noel",
+    "date": "2026-12-21",
+    "dayLabel": "Segunda-feira",
+    "time": "19h–21h30",
+    "place": "Pinacoteca",
+    "area": "Centro Histórico · Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "De 21 a 23/12, das 19h às 21h30, na Pinacoteca.",
+    "desc": "Casa do Papai Noel na Pinacoteca, no Centro Histórico de Itanhaém, de 21 a 23/12, das 19h às 21h30. Confira o @prefeituradeitanhaem.",
+    "scene": "natal",
+    "start": "20261221T190000",
+    "handle": "@prefeituradeitanhaem",
+    "endDate": "2026-12-23"
+  },
+  {
+    "id": "ita-guardiao-museu-21",
+    "title": "Guardião do Museu",
+    "date": "2026-12-21",
+    "dayLabel": "Segunda-feira",
+    "time": "19h–22h",
+    "place": "Museu Conceição de Itanhaém",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Cultura"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "De 21 a 23/12, das 19h às 22h, no Museu Conceição de Itanhaém.",
+    "desc": "Guardião do Museu no Museu Conceição de Itanhaém, de 21 a 23/12, das 19h às 22h, na programação de Natal da Prefeitura de Itanhaém. Confira o @prefeituradeitanhaem.",
+    "scene": "natal",
+    "start": "20261221T190000",
+    "handle": "@prefeituradeitanhaem",
+    "endDate": "2026-12-23"
+  },
+  {
+    "id": "retreta",
+    "title": "Retreta Especial de Natal — Banda Municipal",
+    "date": "2026-12-22",
+    "dayLabel": "Terça-feira",
+    "time": "20h30",
+    "start": "20261222T203000",
+    "place": "Praça da Matriz",
+    "area": "Av. Padre Anchieta, 1084, Centro · Peruíbe",
+    "tags": [
+      "Música",
+      "Natal",
+      "Banda",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "natal",
+      "gratis"
+    ],
+    "free": true,
+    "note": "A Banda Municipal fecha a semana natalina na praça. Grátis.",
+    "desc": "Retreta Especial de Natal com a Banda Municipal de Peruíbe na Praça da Matriz (Av. Padre Anchieta, 1084, Centro), encerrando a semana de programação natalina. Entrada gratuita.",
+    "scene": "banda",
+    "city": "Peruíbe",
+    "region": false
+  },
+  {
+    "id": "capoeira-angola-22",
+    "title": "Aula de Capoeira Angola",
+    "date": "2026-12-22",
+    "dayLabel": "Terça-feira",
+    "time": "19h30",
+    "place": "Casa das Culturas",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Cultura",
+      "Grátis"
+    ],
+    "cats": [
+      "gratis"
+    ],
+    "free": true,
+    "note": "Aula gratuita na Casa das Culturas.",
+    "desc": "Aula de Capoeira Angola na Casa das Culturas, em Peruíbe, na terça-feira às 19h30. Grátis.",
+    "scene": "coral",
+    "start": "20261222T193000"
+  },
+  {
+    "id": "ita-palhacos-22",
+    "title": "Doutores Palhaços",
+    "date": "2026-12-22",
+    "dayLabel": "Terça-feira",
+    "time": "19h",
+    "place": "Teatro Eva Wilma",
+    "area": "Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Teatro"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "No Teatro Eva Wilma, 21 e 22/12.",
+    "desc": "Doutores Palhaços no Teatro Eva Wilma, Itanhaém, terça às 19h.",
+    "scene": "coral",
+    "start": "20261222T190000",
+    "source": "https://www.instagram.com/prefeituradeitanhaem/p/DhDV8PcQMqY/",
+    "handle": "@prefeituradeitanhaem"
+  },
+  {
+    "id": "pg-vila-natal-23",
+    "title": "Vila de Natal",
+    "date": "2026-12-23",
+    "dayLabel": "Quarta-feira",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Papai Noel 17h–22h; roda-gigante e brinquedos grátis",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Papai Noel das 17h às 22h, com roda-gigante e brinquedos grátis. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261223T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "pg-vila-natal-24",
+    "title": "Vila de Natal",
+    "date": "2026-12-24",
+    "dayLabel": "Quinta-feira",
+    "time": "13h–16h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Horário especial da véspera; feira de artesanato em pausa",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Na véspera, horário especial: Papai Noel das 13h às 16h, e a feira de artesanato em pausa. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261224T130000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "natal-la-barca",
+    "title": "Natal no Quiosque La Barca 24",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque La Barca 24",
+    "area": "Av. Gov. Mário Covas Jr., 2470 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Natal",
+      "Quiosque"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Reservas abertas; horário não informado no post.",
+    "desc": "Natal no Quiosque La Barca 24 (Av. Gov. Mário Covas Jr., 2470), com reservas abertas. O post não trazia o horário.",
+    "scene": "natal",
+    "source": "https://www.instagram.com/labarca.24/p/DhDVPWzERkm/",
+    "handle": "@labarca.24"
+  },
+  {
+    "id": "pg-vila-natal-25",
+    "title": "Vila de Natal",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Último dia do Papai Noel; feira em pausa",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Último dia do Papai Noel; feira de artesanato em pausa. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261225T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "forrorue",
+    "title": "Forrórue",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h30",
+    "place": "Praça da Matriz",
+    "area": "Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Natal",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "natal",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Show gratuito na Praça da Matriz, na programação oficial Natal na Praia.",
+    "desc": "Forrórue na Praça da Matriz no sábado 26/12, às 20h30, na programação oficial Natal na Praia da Prefeitura de Peruíbe. Entrada gratuita.",
+    "scene": "show",
+    "start": "20261226T203000",
+    "source": "https://www.instagram.com/prefeituradeperuibe/p/Dg8L4d9mN1z/",
+    "handle": "@prefeituradeperuibe"
+  },
+  {
+    "id": "festival-sabor-mar-26",
+    "title": "Festival Gastronômico Sabor & Mar",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "17h à meia-noite",
+    "place": "Praça de Eventos do Parque Turístico",
+    "area": "Av. Governador Mário Covas Júnior, s/n, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Estreia",
+      "Gastronomia",
+      "Música ao vivo",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Estreia hoje, 26/12! Gastronomia, música ao vivo e área infantil. Continua diariamente até 21/02/2027.",
+    "desc": "Festival Gastronômico Sabor & Mar na Praça de Eventos do Parque Turístico (Av. Governador Mário Covas Júnior, s/n, Centro), das 17h à meia-noite, com gastronomia, música ao vivo e área infantil. Entrada gratuita. Estreia neste sábado, 26/12, e continua diariamente até 21/02/2027. Fonte: Portal Peruibe.com, 22/12/2026.",
+    "scene": "show",
+    "start": "20261226T170000"
+  },
+  {
+    "id": "pg-vila-natal-26",
+    "title": "Vila de Natal",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Atrações até 06/01, de terça a domingo (fechado às segundas)",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261226T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "cia-arte",
+    "title": "Cia. Arte e a Essência",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "20h30",
+    "place": "Praça da Matriz",
+    "area": "Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Natal",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "natal",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Show gratuito na Praça da Matriz, na programação oficial Natal na Praia.",
+    "desc": "Cia. Arte e a Essência na Praça da Matriz no domingo 27/12, às 20h30, na programação oficial Natal na Praia da Prefeitura de Peruíbe. Entrada gratuita.",
+    "scene": "coral",
+    "start": "20261227T203000",
+    "source": "https://www.instagram.com/prefeituradeperuibe/p/Dg8L4d9mN1z/",
+    "handle": "@prefeituradeperuibe"
+  },
+  {
+    "id": "festival-sabor-mar-27",
+    "title": "Festival Gastronômico Sabor & Mar",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "17h à meia-noite",
+    "place": "Praça de Eventos do Parque Turístico",
+    "area": "Av. Governador Mário Covas Júnior, s/n, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Música ao vivo",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Estreia 26/12; gastronomia, música ao vivo e área infantil. Continua diariamente até 21/02/2027.",
+    "desc": "Festival Gastronômico Sabor & Mar na Praça de Eventos do Parque Turístico (Av. Governador Mário Covas Júnior, s/n, Centro), das 17h à meia-noite, com gastronomia, música ao vivo e área infantil. Entrada gratuita. Estreou em 26/12 e continua diariamente até 21/02/2027. Fonte: Portal Peruibe.com, 22/12/2026.",
+    "scene": "show",
+    "start": "20261227T170000"
+  },
+  {
+    "id": "pg-vila-natal-27",
+    "title": "Vila de Natal",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Atrações até 06/01, de terça a domingo (fechado às segundas)",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261227T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "festival-sabor-mar-28",
+    "title": "Festival Gastronômico Sabor & Mar",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "17h à meia-noite",
+    "place": "Praça de Eventos do Parque Turístico",
+    "area": "Av. Governador Mário Covas Júnior, s/n, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Música ao vivo",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Estreia 26/12; gastronomia, música ao vivo e área infantil. Continua diariamente até 21/02/2027.",
+    "desc": "Festival Gastronômico Sabor & Mar na Praça de Eventos do Parque Turístico (Av. Governador Mário Covas Júnior, s/n, Centro), das 17h à meia-noite, com gastronomia, música ao vivo e área infantil. Entrada gratuita. Estreou em 26/12 e continua diariamente até 21/02/2027. Fonte: Portal Peruibe.com, 22/12/2026.",
+    "scene": "show",
+    "start": "20261228T170000"
+  },
+  {
+    "id": "festival-sabor-mar-29",
+    "title": "Festival Gastronômico Sabor & Mar",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "17h à meia-noite",
+    "place": "Praça de Eventos do Parque Turístico",
+    "area": "Av. Governador Mário Covas Júnior, s/n, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Música ao vivo",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Estreia 26/12; gastronomia, música ao vivo e área infantil. Continua diariamente até 21/02/2027.",
+    "desc": "Festival Gastronômico Sabor & Mar na Praça de Eventos do Parque Turístico (Av. Governador Mário Covas Júnior, s/n, Centro), das 17h à meia-noite, com gastronomia, música ao vivo e área infantil. Entrada gratuita. Estreou em 26/12 e continua diariamente até 21/02/2027. Fonte: Portal Peruibe.com, 22/12/2026.",
+    "scene": "show",
+    "start": "20261229T170000"
+  },
+  {
+    "id": "pg-vila-natal-29",
+    "title": "Vila de Natal",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Atrações até 06/01, de terça a domingo (fechado às segundas)",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261229T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "festival-sabor-mar-30",
+    "title": "Festival Gastronômico Sabor & Mar",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "17h à meia-noite",
+    "place": "Praça de Eventos do Parque Turístico",
+    "area": "Av. Governador Mário Covas Júnior, s/n, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Música ao vivo",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Estreia 26/12; gastronomia, música ao vivo e área infantil. Continua diariamente até 21/02/2027.",
+    "desc": "Festival Gastronômico Sabor & Mar na Praça de Eventos do Parque Turístico (Av. Governador Mário Covas Júnior, s/n, Centro), das 17h à meia-noite, com gastronomia, música ao vivo e área infantil. Entrada gratuita. Estreou em 26/12 e continua diariamente até 21/02/2027. Fonte: Portal Peruibe.com, 22/12/2026.",
+    "scene": "show",
+    "start": "20261230T170000"
+  },
+  {
+    "id": "pg-vila-natal-30",
+    "title": "Vila de Natal",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Atrações até 06/01, de terça a domingo (fechado às segundas)",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261230T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "reveillon-peruibe",
+    "title": "Show da Virada — Réveillon na Praia do Centro",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Orla da Praia do Centro",
+    "area": "Frente à Praça Melvin Jones · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Réveillon",
+      "Praia",
+      "Grátis"
+    ],
+    "cats": [
+      "gratis"
+    ],
+    "free": true,
+    "note": "Show da Virada gratuito na orla, frente à Praça Melvin Jones; horário a confirmar.",
+    "desc": "Show da Virada gratuito na orla da Praia do Centro, frente à Praça Melvin Jones, na virada de 31/12. A programação oficial ainda não divulgou o horário — confira antes de sair.",
+    "scene": "iemanja",
+    "source": "https://www.instagram.com/portaldacidadeperuibe/p/Dg80B7qgI8L/",
+    "handle": "@portaldacidadeperuibe"
+  },
+  {
+    "id": "reveillon-totem-31",
+    "title": "Réveillon no Totem com Gurvan",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Réveillon",
+      "Música"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Réveillon com Gurvan e ceia com reserva; horário e preço não informados — confira o @totembeachbar.",
+    "desc": "Réveillon no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador) com Gurvan e ceia com reserva, na virada de 31/12. O horário e o preço não foram divulgados — confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "vikings-sunset-31",
+    "title": "Vikings Sunset — Réveillon",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Réveillon",
+      "Música"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Sunset de Réveillon no Vikings, a partir das 20h30.",
+    "desc": "Vikings Sunset no Vikings Pub Beer (Orla) na virada de 31/12, a partir das 20h30. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261231T203000",
+    "handle": "@vikingspubbeer"
+  },
+  {
+    "id": "pg-reveillon",
+    "title": "Réveillon de Praia Grande",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Praia Grande",
+    "area": "Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Réveillon",
+      "Praia"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Queima de fogos na virada; horário não informado no post.",
+    "desc": "Réveillon de Praia Grande na virada de 31/12. O post não trazia horário nem ponto exato.",
+    "scene": "iemanja",
+    "source": "https://www.instagram.com/prefpraiagrande/reel/DgpynPsRVxX/",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "san-reveillon",
+    "title": "Réveillon de Santos",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Santos",
+    "area": "Santos",
+    "city": "Santos",
+    "region": true,
+    "tags": [
+      "Réveillon",
+      "Praia"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Queima de fogos na virada; horário não informado no post.",
+    "desc": "Réveillon de Santos na virada de 31/12. O post não trazia o horário.",
+    "scene": "iemanja",
+    "source": "https://www.instagram.com/santoscidade/p/DhBaa-HI3mV/",
+    "handle": "@santoscidade"
+  },
+  {
+    "id": "festival-sabor-mar-31",
+    "title": "Festival Gastronômico Sabor & Mar",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "17h à meia-noite",
+    "place": "Praça de Eventos do Parque Turístico",
+    "area": "Av. Governador Mário Covas Júnior, s/n, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Gastronomia",
+      "Música ao vivo",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Estreia 26/12; gastronomia, música ao vivo e área infantil. Continua diariamente até 21/02/2027.",
+    "desc": "Festival Gastronômico Sabor & Mar na Praça de Eventos do Parque Turístico (Av. Governador Mário Covas Júnior, s/n, Centro), das 17h à meia-noite, com gastronomia, música ao vivo e área infantil. Entrada gratuita. Estreou em 26/12 e continua diariamente até 21/02/2027. Fonte: Portal Peruibe.com, 22/12/2026.",
+    "scene": "show",
+    "start": "20261231T170000"
+  },
+  {
+    "id": "pg-vila-natal-31",
+    "title": "Vila de Natal",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "17h–22h",
+    "place": "Parque da Cidade",
+    "area": "Rua José Bonifácio, s/n, Sítio do Campo · Praia Grande",
+    "city": "Praia Grande",
+    "region": true,
+    "tags": [
+      "Natal",
+      "Família"
+    ],
+    "cats": [
+      "natal"
+    ],
+    "free": false,
+    "note": "Atrações até 06/01; feira em pausa na véspera de Ano Novo",
+    "desc": "Vila de Natal no Parque da Cidade (Rua José Bonifácio, s/n, Sítio do Campo), em Praia Grande. Atrações de terça a domingo, das 17h às 22h, até 06/01/2027; Papai Noel só até 25/12. Feira de artesanato em pausa na véspera de Ano Novo. Confira o @prefpraiagrande.",
+    "scene": "natal",
+    "start": "20261231T170000",
+    "handle": "@prefpraiagrande"
+  },
+  {
+    "id": "catetos-paraiso-ets-2027",
+    "title": "Os Catetos",
+    "date": "2027-01-09",
+    "dayLabel": "Sábado",
+    "time": "22h",
+    "place": "Paraíso dos ET's Rock Bar",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Paraíso dos ET's Rock Bar.",
+    "desc": "Os Catetos no Paraíso dos ET's Rock Bar, em Peruíbe, no sábado 09/01/2027, às 22h.",
+    "scene": "show",
+    "start": "20270109T220000"
+  },
+  {
+    "id": "samba-tubarao-quiosque10-24",
+    "title": "Samba do Tubarão",
+    "date": "2026-12-24",
+    "dayLabel": "Quinta-feira",
+    "time": "13h",
+    "place": "Quiosque 10",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quiosque 10.",
+    "desc": "Samba do Tubarão no Quiosque 10 (Peruíbe) na quinta-feira, 24/12, às 13h. Confira o @quiosque10.peruibe.",
+    "scene": "show",
+    "start": "20261224T130000",
+    "handle": "@quiosque10.peruibe"
+  },
+  {
+    "id": "musica-la-barca-24",
+    "title": "Música ao vivo",
+    "date": "2026-12-24",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque La Barca 24",
+    "area": "Av. Gov. Mário Covas Jr., 2470 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Atração e preço não informados no story; horário a confirmar — confira o @labarca.24.",
+    "desc": "Música ao vivo no Quiosque La Barca 24 (Av. Gov. Mário Covas Jr., 2470) na quinta, 24/12. O story não informava a atração, o horário nem o preço — confira o @labarca.24.",
+    "scene": "show",
+    "handle": "@labarca.24"
+  },
+  {
+    "id": "rebeldes-aloha-25",
+    "title": "Rebeldes de Garagem",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "a partir das 14h",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quiosque Aloha 23; preço não informado — confira o @quiosquealoha23.",
+    "desc": "Rebeldes de Garagem no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na sexta-feira, 25/12, a partir das 14h. Preço não informado — confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23",
+    "start": "20261225T140000"
+  },
+  {
+    "id": "kelly-terral-25",
+    "title": "Kelly Ferraz",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "13h",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quiosque Terral; preço não informado — confira o @quiosque.terral.",
+    "desc": "Kelly Ferraz no Quiosque Terral (Peruíbe) na sexta-feira, 25/12, às 13h. Preço não informado — confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral",
+    "start": "20261225T130000"
+  },
+  {
+    "id": "ugly-totem-25",
+    "title": "Ugly Town Dogs",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "19h",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Totem Beach Bar; preço não informado — confira o @totembeachbar.",
+    "desc": "Ugly Town Dogs no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na sexta-feira, 25/12, às 19h. Preço não informado — confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar",
+    "start": "20261225T190000"
+  },
+  {
+    "id": "dilljay-joaquim-25",
+    "title": "Dilljay — especial Chico Science + aniversário de 1 ano da casa",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Joaquim Bar",
+    "area": "Av. Padre Anchieta, 680 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Festa",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Grátis, com couvert voluntário. Especial Chico Science e aniversário de 1 ano da casa — confira o @joaquimbarperuibe.",
+    "desc": "Dilljay — especial Chico Science + aniversário de 1 ano da casa no Joaquim Bar (Av. Padre Anchieta, 680 · Peruíbe) na sexta-feira, 25/12, às 20h. Grátis, com couvert voluntário. Confira o @joaquimbarperuibe.",
+    "scene": "show",
+    "handle": "@joaquimbarperuibe",
+    "start": "20261225T200000"
+  },
+  {
+    "id": "banda-lz-vikings-25",
+    "title": "Banda LZ (Last Zombies)",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Entrada R$ 10.",
+    "desc": "Banda LZ (Last Zombies) no Vikings Pub Beer (Orla · Peruíbe) na sexta-feira, 25/12, às 20h30. Entrada R$ 10. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "handle": "@vikingspubbeer",
+    "start": "20261225T203000"
+  },
+  {
+    "id": "leo-ramon-calcadao-25",
+    "title": "Léo e Ramon",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "20h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Calçadão do Chopp; preço não informado — confira o @calcadaodochopp252.",
+    "desc": "Léo e Ramon no Calçadão do Chopp (Av. São João, 252 · Peruíbe) na sexta-feira, 25/12, às 20h. Preço não informado — confira o @calcadaodochopp252.",
+    "scene": "show",
+    "start": "20261225T200000",
+    "handle": "@calcadaodochopp252"
+  },
+  {
+    "id": "puro-xaveco-cannil-25",
+    "title": "Puro Xaveco + DJ Giaha 013",
+    "date": "2026-12-25",
+    "dayLabel": "Sexta-feira",
+    "time": "21h",
+    "place": "Cannil Club",
+    "area": "Av. Gov. Mário Covas Jr., 789, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Festa"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Mulheres grátis até 23h; demais preços não informados — confira o @cannilclub.",
+    "desc": "Puro Xaveco + DJ Giaha 013 no Cannil Club (Av. Gov. Mário Covas Jr., 789, Centro · Peruíbe) na sexta-feira, 25/12, às 21h. Mulheres grátis até 23h; demais preços não informados. Confira o @cannilclub.",
+    "scene": "show",
+    "start": "20261225T210000",
+    "handle": "@cannilclub"
+  },
+  {
+    "id": "gerson-luz-aloha-26",
+    "title": "Gerson Luz",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "14h",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque",
+      "Festival"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "9º Festival Summer Rock no Quiosque Aloha 23.",
+    "desc": "Gerson Luz no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) no sábado, 26/12, às 14h, no 9º Festival Summer Rock. Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23",
+    "start": "20261226T140000"
+  },
+  {
+    "id": "sananda-terral-26",
+    "title": "Sananda",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosque.terral.",
+    "desc": "Sananda no Quiosque Terral (Peruíbe) no sábado, 26/12, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "jozes-totem-26",
+    "title": "Jozés",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "19h",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "1 kg de feijão = shooter.",
+    "desc": "Jozés no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) no sábado, 26/12, às 19h. Promoção: 1 kg de feijão = shooter. Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar",
+    "start": "20261226T190000"
+  },
+  {
+    "id": "samba-quadrado-santo-caicara-26",
+    "title": "Samba Quadrado",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Santo Caiçara Bistrô Bar",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Santo Caiçara Bistrô Bar.",
+    "desc": "Samba Quadrado no Santo Caiçara Bistrô Bar (Peruíbe) no sábado, 26/12, às 20h. Confira o @santocaicara.bar.",
+    "scene": "show",
+    "start": "20261226T200000",
+    "handle": "@santocaicara.bar"
+  },
+  {
+    "id": "abertura-temporada-farol-itanhaem-26",
+    "title": "Abertura da temporada com Amanda Rony, DJ Lugano e Sayuri",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "12h",
+    "place": "Quiosque do Farol",
+    "area": "Jd. Grande · Itanhaém",
+    "city": "Itanhaém",
+    "region": true,
+    "tags": [
+      "Música",
+      "Festa",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Abertura da temporada no Quiosque do Farol; preço não informado — confira o @quiosque_do_farol.",
+    "desc": "Abertura da temporada com Amanda Rony, DJ Lugano e Sayuri no Quiosque do Farol (Jd. Grande · Itanhaém) no sábado, 26/12, às 12h. Preço não informado — confira o @quiosque_do_farol.",
+    "scene": "show",
+    "start": "20261226T120000",
+    "handle": "@quiosque_do_farol"
+  },
+  {
+    "id": "ugly-calcadao-26",
+    "title": "Ugly Town Dogs",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Calçadão do Chopp",
+    "area": "Av. São João, 252 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Calçadão do Chopp; preço não informado — confira o @calcadaodochopp252.",
+    "desc": "Ugly Town Dogs no Calçadão do Chopp (Av. São João, 252 · Peruíbe) no sábado, 26/12, às 20h. Preço não informado — confira o @calcadaodochopp252.",
+    "scene": "show",
+    "start": "20261226T200000",
+    "handle": "@calcadaodochopp252"
+  },
+  {
+    "id": "expresso73-vikings-26",
+    "title": "Expresso 73",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Entrada R$ 10.",
+    "desc": "Expresso 73 no Vikings Pub Beer (Orla · Peruíbe) no sábado, 26/12, às 20h30. Entrada R$ 10. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261226T203000",
+    "handle": "@vikingspubbeer"
+  },
+  {
+    "id": "cannilzera-cannil-26",
+    "title": "Cannilzera (DJs)",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "21h",
+    "place": "Cannil Club",
+    "area": "Av. Gov. Mário Covas Jr., 789 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Festa"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Mulheres grátis até 23h — confira o @cannilclub.",
+    "desc": "Cannilzera (DJs) no Cannil Club (Av. Gov. Mário Covas Jr., 789 · Peruíbe) no sábado, 26/12, às 21h. Mulheres grátis até 23h. Confira o @cannilclub.",
+    "scene": "show",
+    "start": "20261226T210000",
+    "handle": "@cannilclub"
+  },
+  {
+    "id": "ruinas-abarebebe-26",
+    "title": "Ruínas do Abarebebê abertas à visitação",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "09h–17h",
+    "place": "Ruínas do Abarebebê",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Passeio",
+      "História"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Visitação aberta das 9h às 17h.",
+    "desc": "Ruínas do Abarebebê abertas à visitação — Ruínas do Abarebebê (Peruíbe), no sábado, 26/12, das 09h às 17h. Confira o @prefeituradeperuibe.",
+    "scene": "iemanja",
+    "start": "20261226T090000",
+    "handle": "@prefeituradeperuibe"
+  },
+  {
+    "id": "to-no-esquema-quiosque10-26",
+    "title": "Grupo Tô no Esquema",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "12h",
+    "place": "Quiosque 10",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosque10.peruibe.",
+    "desc": "Grupo Tô no Esquema — Quiosque 10 (Peruíbe), no sábado, 26/12, às 12h. Confira o @quiosque10.peruibe.",
+    "scene": "show",
+    "start": "20261226T120000",
+    "handle": "@quiosque10.peruibe"
+  },
+  {
+    "id": "bruna-ricard-labarca-26",
+    "title": "Bruna Ricard",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "15h",
+    "place": "Quiosque La Barca 24",
+    "area": "Av. Mario Covas, 2470, Stella Maris · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @labarca.24.",
+    "desc": "Bruna Ricard — Quiosque La Barca 24 (Av. Mario Covas, 2470, Stella Maris · Peruíbe), no sábado, 26/12, às 15h. Confira o @labarca.24.",
+    "scene": "show",
+    "start": "20261226T150000",
+    "handle": "@labarca.24"
+  },
+  {
+    "id": "samba-da-praia-farao-26",
+    "title": "Samba da Praia",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "15h",
+    "place": "Quiosque Faraó 36",
+    "area": "Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosquefarao36.",
+    "desc": "Samba da Praia — Quiosque Faraó 36 (Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe), no sábado, 26/12, às 15h. Confira o @quiosquefarao36.",
+    "scene": "show",
+    "start": "20261226T150000",
+    "handle": "@quiosquefarao36"
+  },
+  {
+    "id": "almazen-gioia-26",
+    "title": "Banda Almazen",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "16h",
+    "place": "Gioia Quiosque 9",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Sujeito a mudança se chover — confira o @quiosque_gioia.",
+    "desc": "Banda Almazen — Gioia Quiosque 9 (Peruíbe), no sábado, 26/12, às 16h. Sujeito a mudança se chover. Confira o @quiosque_gioia.",
+    "scene": "show",
+    "start": "20261226T160000",
+    "handle": "@quiosque_gioia"
+  },
+  {
+    "id": "picapau-oasis-26",
+    "title": "Picapau (MPB)",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "16h",
+    "place": "Quiosque Oásis 41",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "MPB",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosqueoasis.",
+    "desc": "Picapau (MPB) — Quiosque Oásis 41 (Peruíbe), no sábado, 26/12, às 16h. Confira o @quiosqueoasis.",
+    "scene": "show",
+    "start": "20261226T160000",
+    "handle": "@quiosqueoasis"
+  },
+  {
+    "id": "vem-na-vibe-natal-26",
+    "title": "Vem na Vibe de Natal: Ex é Ex, Bruno e Mike, Cachibrema e Arthur Coelho",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "16h",
+    "place": "Rua Prudente de Moraes, 1172",
+    "area": "Ribamar · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Natal"
+    ],
+    "cats": [
+      "musica",
+      "natal"
+    ],
+    "free": false,
+    "note": "Com Ex é Ex, Bruno e Mike, Cachibrema e Arthur Coelho, no Ribamar.",
+    "desc": "Vem na Vibe de Natal: Ex é Ex, Bruno e Mike, Cachibrema e Arthur Coelho — Rua Prudente de Moraes, 1172 (Ribamar · Peruíbe), no sábado, 26/12, às 16h. Confira o @rolesperuibe.",
+    "scene": "natal",
+    "start": "20261226T160000",
+    "handle": "@rolesperuibe"
+  },
+  {
+    "id": "sarue-tradicao-caicara-26",
+    "title": "Saruê",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "16h20",
+    "place": "Quiosque Tradição Caiçara",
+    "area": "Rio Guaraú · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @tradicaocaicaraguarau.",
+    "desc": "Saruê — Quiosque Tradição Caiçara (Rio Guaraú · Peruíbe), no sábado, 26/12, às 16h20. Confira o @tradicaocaicaraguarau.",
+    "scene": "show",
+    "start": "20261226T162000",
+    "handle": "@tradicaocaicaraguarau"
+  },
+  {
+    "id": "ugly-stella-maris-26",
+    "title": "Ugly Town Dogs",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "18h",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Primeiro horário do dia; às 20h a banda toca no Calçadão do Chopp.",
+    "desc": "Ugly Town Dogs — Quiosque Stella Maris (Peruíbe), no sábado, 26/12, às 18h. Confira o @quiosquestellamaris.",
+    "scene": "show",
+    "start": "20261226T180000",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "catetos-praiano-26",
+    "title": "Os Catetos",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @praianolounge.",
+    "desc": "Os Catetos — Praiano Lounge (Quiosque 16 · Peruíbe), no sábado, 26/12, às 20h. Confira o @praianolounge.",
+    "scene": "show",
+    "start": "20261226T200000",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "cigarra-formiga-26",
+    "title": "A Cigarra e a Formiga (teatro infantil)",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Teatro do Sofá",
+    "area": "R. Prof. Jon Teodoresco, 49 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Teatro",
+      "Infantil"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Teatro infantil; ingresso antecipado R$ 20.",
+    "desc": "A Cigarra e a Formiga (teatro infantil) — Teatro do Sofá (R. Prof. Jon Teodoresco, 49 · Peruíbe), no sábado, 26/12, às 20h. Ingresso antecipado R$ 20. Confira o @teatrodosofa.",
+    "scene": "coral",
+    "start": "20261226T200000",
+    "handle": "@teatrodosofa"
+  },
+  {
+    "id": "havanas-aloha-27",
+    "title": "Havanas",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Havanas no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) no domingo, 27/12, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "cidade-baixa-filhos-terral-27",
+    "title": "Cidade Baixa e Filhos",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosque.terral.",
+    "desc": "Cidade Baixa e Filhos no Quiosque Terral (Peruíbe) no domingo, 27/12, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "music-box-retro-totem-27",
+    "title": "Music Box Retrô",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Music Box Retrô no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) no domingo, 27/12, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "samba-quadrado-toca-onca-27",
+    "title": "Samba Quadrado",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "20h",
+    "place": "Toca da Onça Cervejaria",
+    "area": "Av. 24 de Dezembro, 478, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show na Toca da Onça Cervejaria; divulgado pelo @santocaicara.bar.",
+    "desc": "Samba Quadrado na Toca da Onça Cervejaria (Av. 24 de Dezembro, 478, Centro) no domingo, 27/12, às 20h. Divulgado pelo @santocaicara.bar.",
+    "scene": "show",
+    "start": "20261227T200000",
+    "handle": "@santocaicara.bar"
+  },
+  {
+    "id": "ruinas-abarebebe-27",
+    "title": "Ruínas do Abarebebê abertas à visitação",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "09h–17h",
+    "place": "Ruínas do Abarebebê",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Passeio",
+      "História"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Visitação aberta das 9h às 17h.",
+    "desc": "Ruínas do Abarebebê abertas à visitação — Ruínas do Abarebebê (Peruíbe), no domingo, 27/12, das 09h às 17h. Confira o @setur.peruibe.",
+    "scene": "iemanja",
+    "start": "20261227T090000",
+    "handle": "@setur.peruibe"
+  },
+  {
+    "id": "sananda-gioia-27",
+    "title": "Banda Sananda",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "15h",
+    "place": "Gioia Quiosque 9",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosque_gioia.",
+    "desc": "Banda Sananda — Gioia Quiosque 9 (Peruíbe), no domingo, 27/12, às 15h. Confira o @quiosque_gioia.",
+    "scene": "show",
+    "start": "20261227T150000",
+    "handle": "@quiosque_gioia"
+  },
+  {
+    "id": "rv-rock-farao-27",
+    "title": "Banda RV Rock",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "15h",
+    "place": "Quiosque Faraó 36",
+    "area": "Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosquefarao36.",
+    "desc": "Banda RV Rock — Quiosque Faraó 36 (Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe), no domingo, 27/12, às 15h. Confira o @quiosquefarao36.",
+    "scene": "show",
+    "start": "20261227T150000",
+    "handle": "@quiosquefarao36"
+  },
+  {
+    "id": "cigarra-formiga-27",
+    "title": "A Cigarra e a Formiga (teatro infantil)",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "20h",
+    "place": "Teatro do Sofá",
+    "area": "R. Prof. Jon Teodoresco, 49 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Teatro",
+      "Infantil"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Teatro infantil; ingresso antecipado R$ 20.",
+    "desc": "A Cigarra e a Formiga (teatro infantil) — Teatro do Sofá (R. Prof. Jon Teodoresco, 49 · Peruíbe), no domingo, 27/12, às 20h. Ingresso antecipado R$ 20. Confira o @teatrodosofa.",
+    "scene": "coral",
+    "start": "20261227T200000",
+    "handle": "@teatrodosofa"
+  },
+  {
+    "id": "envo-vikings-27",
+    "title": "Envo",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Entrada R$ 10.",
+    "desc": "Envo — Vikings Pub Beer (Orla · Peruíbe), no domingo, 27/12, às 20h30. Entrada R$ 10. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261227T203000",
+    "handle": "@vikingspubbeer"
+  },
+  {
+    "id": "louiz-ducasco-praiano-27",
+    "title": "Louiz DuCasco",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "Louiz DuCasco — Praiano Lounge (Quiosque 16 · Peruíbe), no domingo, 27/12, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "luke-stone-aloha-28",
+    "title": "Luke Stone e Trio",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Luke Stone e Trio no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na segunda-feira, 28/12, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "julio-muller-caio-totem-28",
+    "title": "Julio Muller e Caio",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Julio Muller e Caio no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na segunda-feira, 28/12, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "hots-vikings-28",
+    "title": "HOTS",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "20h30",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Entrada R$ 10.",
+    "desc": "HOTS no Vikings Pub Beer (Orla) na segunda, 28/12, às 20h30. Entrada R$ 10. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261228T203000",
+    "handle": "@vikingspubbeer"
+  },
+  {
+    "id": "vini-anderson-terral-28",
+    "title": "Vini e Anderson",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar; preço não informado — confira o @quiosque.terral.",
+    "desc": "Vini e Anderson no Quiosque Terral (Peruíbe) na segunda-feira, 28/12, com horário a confirmar. Preço não informado — confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "emi-bessie-gioia-28",
+    "title": "Emi Bessie",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "15h",
+    "place": "Gioia Quiosque 9",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosque_gioia.",
+    "desc": "Emi Bessie — Gioia Quiosque 9 (Peruíbe), na segunda, 28/12, às 15h. Confira o @quiosque_gioia.",
+    "scene": "show",
+    "start": "20261228T150000",
+    "handle": "@quiosque_gioia"
+  },
+  {
+    "id": "4cilindros-farao-28",
+    "title": "Banda 4 Cilindros",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "15h",
+    "place": "Quiosque Faraó 36",
+    "area": "Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosquefarao36.",
+    "desc": "Banda 4 Cilindros — Quiosque Faraó 36 (Av. Gov. Mário Covas Jr., 4350, Nova Peruíbe · Peruíbe), na segunda, 28/12, às 15h. Confira o @quiosquefarao36.",
+    "scene": "show",
+    "start": "20261228T150000",
+    "handle": "@quiosquefarao36"
+  },
+  {
+    "id": "trihum-toca-onca-28",
+    "title": "Trihum",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "21h",
+    "place": "Toca da Onça Cervejaria",
+    "area": "Av. 24 de Dezembro, 478, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @tocadaoncacervejaria.",
+    "desc": "Trihum — Toca da Onça Cervejaria (Av. 24 de Dezembro, 478, Centro · Peruíbe), na segunda, 28/12, às 21h. Confira o @tocadaoncacervejaria.",
+    "scene": "show",
+    "start": "20261228T210000",
+    "handle": "@tocadaoncacervejaria"
+  },
+  {
+    "id": "djs-praiano-28",
+    "title": "DJs",
+    "date": "2026-12-28",
+    "dayLabel": "Segunda-feira",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "DJ"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "DJs — Praiano Lounge (Quiosque 16 · Peruíbe), na segunda, 28/12, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "rebeldes-aloha-29",
+    "title": "Rebeldes de Garagem",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Rebeldes de Garagem no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na terça-feira, 29/12, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "samba-sananda-terral-29",
+    "title": "Samba + Sananda",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosque.terral.",
+    "desc": "Samba + Sananda no Quiosque Terral (Peruíbe) na terça-feira, 29/12, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "nando-botelho-totem-29",
+    "title": "Nando Botelho",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Nando Botelho no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na terça-feira, 29/12, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "pagode-na-boleia-toca-29",
+    "title": "Pagode na Boleia",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "21h",
+    "place": "Toca da Onça Cervejaria",
+    "area": "Av. 24 de Dezembro, 478, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Pagode"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @tocadaoncacervejaria.",
+    "desc": "Pagode na Boleia — Toca da Onça Cervejaria (Av. 24 de Dezembro, 478, Centro · Peruíbe), na terça, 29/12, às 21h. Confira o @tocadaoncacervejaria.",
+    "scene": "show",
+    "start": "20261229T210000",
+    "handle": "@tocadaoncacervejaria"
+  },
+  {
+    "id": "dj-adimi-prazer-praiano-29",
+    "title": "DJ Adimi + Grupo Prazer a Mais",
+    "date": "2026-12-29",
+    "dayLabel": "Terça-feira",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "DJ Adimi + Grupo Prazer a Mais — Praiano Lounge (Quiosque 16 · Peruíbe), na terça, 29/12, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "gerson-luz-aloha-30",
+    "title": "Gerson Luz",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Gerson Luz no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na quarta-feira, 30/12, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "kelly-terral-30",
+    "title": "Kelly Ferraz + percussão",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosque.terral.",
+    "desc": "Kelly Ferraz + percussão no Quiosque Terral (Peruíbe) na quarta-feira, 30/12, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "rota-pg-totem-30",
+    "title": "Rota PG",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Rota PG no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na quarta-feira, 30/12, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "catetos-toca-onca-30",
+    "title": "Catetos",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "21h",
+    "place": "Toca da Onça Cervejaria",
+    "area": "Av. 24 de Dezembro, 478, Centro · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @tocadaoncacervejaria.",
+    "desc": "Catetos — Toca da Onça Cervejaria (Av. 24 de Dezembro, 478, Centro · Peruíbe), na quarta, 30/12, às 21h. Confira o @tocadaoncacervejaria.",
+    "scene": "show",
+    "start": "20261230T210000",
+    "handle": "@tocadaoncacervejaria"
+  },
+  {
+    "id": "emi-bessie-praiano-30",
+    "title": "Emi Bessie",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "Emi Bessie — Praiano Lounge (Quiosque 16 · Peruíbe), na quarta, 30/12, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "ano-novo-farol-31",
+    "title": "Ano Novo Farol Beira Mar 2027",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "19h30 abertura · 20h PH e Matheus · 23h DJ Arkheia",
+    "place": "O Farol Restaurante e Bar",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Réveillon",
+      "Música"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Abertura às 19h30, PH e Matheus às 20h e DJ Arkheia às 23h. 1º lote esgotado; 2º lote R$ 150.",
+    "desc": "Ano Novo Farol Beira Mar 2027 em O Farol Restaurante e Bar, na virada de 31/12: abertura às 19h30, PH e Matheus às 20h e DJ Arkheia às 23h. 1º lote esgotado; 2º lote R$ 150. Confira o @ofarolperuibee.",
+    "scene": "show",
+    "start": "20261231T193000",
+    "handle": "@ofarolperuibee"
+  },
+  {
+    "id": "neon-party-praiano-31",
+    "title": "Neon Party",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Festa"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "Neon Party — Praiano Lounge (Quiosque 16 · Peruíbe), na quinta, 31/12, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "jozes-totem-01",
+    "title": "Jozes",
+    "date": "2027-01-01",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Jozes no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na sexta-feira, 01/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "quase-cinquenta-tons-01",
+    "title": "Comédia “Quase Cinquenta Tons”",
+    "date": "2027-01-01",
+    "dayLabel": "Sexta-feira",
+    "time": "20h30",
+    "place": "Teatro do Sofá",
+    "area": "R. Prof. Jon Teodoresco, 49 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Comédia",
+      "Teatro"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "R$ 50 meia/antecipado e R$ 100 na hora.",
+    "desc": "Comédia “Quase Cinquenta Tons” no Teatro do Sofá (R. Prof. Jon Teodoresco, 49) na sexta, 01/01/2027, às 20h30. Ingressos: R$ 50 meia/antecipado e R$ 100 na hora. Confira o @teatrodosofa.",
+    "scene": "coral",
+    "start": "20270101T203000",
+    "handle": "@teatrodosofa"
+  },
+  {
+    "id": "djs-catetos-praiano-01",
+    "title": "DJs + Os Catetos",
+    "date": "2027-01-01",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "DJs + Os Catetos — Praiano Lounge (Quiosque 16 · Peruíbe), na sexta, 01/01, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "round3-aloha-02",
+    "title": "Round 3",
+    "date": "2027-01-02",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Round 3 no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) no sábado, 02/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "sananda-terral-02",
+    "title": "Sananda",
+    "date": "2027-01-02",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosque.terral.",
+    "desc": "Sananda no Quiosque Terral (Peruíbe) no sábado, 02/01, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "4cilindros-totem-02",
+    "title": "4 Cilindros",
+    "date": "2027-01-02",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "4 Cilindros no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) no sábado, 02/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "reefbreak-trihum-praiano-02",
+    "title": "Reefbreak + Trihum",
+    "date": "2027-01-02",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "Reefbreak + Trihum — Praiano Lounge (Quiosque 16 · Peruíbe), no sábado, 02/01, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "gerson-luz-aloha-03",
+    "title": "Gerson Luz",
+    "date": "2027-01-03",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Gerson Luz no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) no domingo, 03/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "cidade-baixa-terral-03",
+    "title": "Cidade Baixa",
+    "date": "2027-01-03",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Quiosque Terral",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosque.terral.",
+    "desc": "Cidade Baixa no Quiosque Terral (Peruíbe) no domingo, 03/01, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "scene": "show",
+    "handle": "@quiosque.terral"
+  },
+  {
+    "id": "ugly-totem-03",
+    "title": "Ugly",
+    "date": "2027-01-03",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Ugly no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) no domingo, 03/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "louiz-ducasco-praiano-03",
+    "title": "Louiz DuCasco",
+    "date": "2027-01-03",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Praiano Lounge",
+    "area": "Quiosque 16 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário a confirmar — confira o @praianolounge.",
+    "desc": "Louiz DuCasco — Praiano Lounge (Quiosque 16 · Peruíbe), no domingo, 03/01, com horário a confirmar. Confira o @praianolounge.",
+    "scene": "show",
+    "handle": "@praianolounge"
+  },
+  {
+    "id": "luke-stone-aloha-04",
+    "title": "Luke Stone e Trio",
+    "date": "2027-01-04",
+    "dayLabel": "Segunda-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Luke Stone e Trio no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na segunda-feira, 04/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "emi-bessie-totem-04",
+    "title": "Emi Bessie",
+    "date": "2027-01-04",
+    "dayLabel": "Segunda-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Emi Bessie no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na segunda-feira, 04/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "arcanus-aloha-05",
+    "title": "Arcanus",
+    "date": "2027-01-05",
+    "dayLabel": "Terça-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Arcanus no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na terça-feira, 05/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "gabriel-delfino-totem-05",
+    "title": "Gabriel Delfino",
+    "date": "2027-01-05",
+    "dayLabel": "Terça-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Gabriel Delfino no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na terça-feira, 05/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "gerson-luz-aloha-06",
+    "title": "Gerson Luz",
+    "date": "2027-01-06",
+    "dayLabel": "Quarta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Gerson Luz no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na quarta-feira, 06/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "parafuso-solto-totem-06",
+    "title": "Parafuso Solto",
+    "date": "2027-01-06",
+    "dayLabel": "Quarta-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Parafuso Solto no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na quarta-feira, 06/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "luke-stone-aloha-07",
+    "title": "Luke Stone e Trio",
+    "date": "2027-01-07",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Luke Stone e Trio no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na quinta-feira, 07/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "debora-tassinho-totem-07",
+    "title": "Débora e Tassinho",
+    "date": "2027-01-07",
+    "dayLabel": "Quinta-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Débora e Tassinho no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na quinta-feira, 07/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "rebeldes-aloha-08",
+    "title": "Rebeldes de Garagem",
+    "date": "2027-01-08",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Rebeldes de Garagem no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na sexta-feira, 08/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "ton-cremon-bira-totem-08",
+    "title": "Ton Cremon e Bira Aguiar",
+    "date": "2027-01-08",
+    "dayLabel": "Sexta-feira",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Ton Cremon e Bira Aguiar no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) na sexta-feira, 08/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "alambicq-aloha-09",
+    "title": "Alambicq Society",
+    "date": "2027-01-09",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Alambicq Society no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) no sábado, 09/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "rota-pg-totem-09",
+    "title": "Rota PG",
+    "date": "2027-01-09",
+    "dayLabel": "Sábado",
+    "time": "horário a confirmar",
+    "place": "Totem Beach Bar",
+    "area": "Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Show"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @totembeachbar.",
+    "desc": "Rota PG no Totem Beach Bar (Av. Gov. Mário Covas Jr., 3735, Arpoador · Peruíbe) no sábado, 09/01, com horário a confirmar (o story não informava o horário). Confira o @totembeachbar.",
+    "scene": "show",
+    "handle": "@totembeachbar"
+  },
+  {
+    "id": "gurvan-aloha-10",
+    "title": "Gurvan",
+    "date": "2027-01-10",
+    "dayLabel": "Domingo",
+    "time": "horário a confirmar",
+    "place": "Quiosque Aloha 23",
+    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Horário não informado no story — confira o @quiosquealoha23.",
+    "desc": "Gurvan no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) no domingo, 10/01, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "scene": "show",
+    "handle": "@quiosquealoha23"
+  },
+  {
+    "id": "nene-davi-mio18-26",
+    "title": "Nenê & Davi",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "13h",
+    "place": "Quiosque do Mió 18",
+    "area": "Av. Mário Covas, 2170 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quiosque do Mió 18; preço não informado — confira o @ikigai_mio_18.",
+    "desc": "Nenê & Davi — Quiosque do Mió 18 (Av. Mário Covas, 2170 · Peruíbe), no sábado, 26/12, às 13h. Confira o @ikigai_mio_18.",
+    "scene": "show",
+    "start": "20261226T130000",
+    "handle": "@ikigai_mio_18"
+  },
+  {
+    "id": "andra-cantora-caravelas37-26",
+    "title": "Andra Cantora",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "13h30",
+    "place": "Quiosque Caravelas 37",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Quiosque Caravelas 37; preço não informado — confira o @quiosque_caravelas_37.",
+    "desc": "Andra Cantora — Quiosque Caravelas 37 (Peruíbe), no sábado, 26/12, às 13h30. Confira o @quiosque_caravelas_37.",
+    "scene": "show",
+    "start": "20261226T133000",
+    "handle": "@quiosque_caravelas_37"
+  },
+  {
+    "id": "karaoke-deck27-26",
+    "title": "Karaokê",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "15h",
+    "place": "Deck 27 (Quiosque 27)",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Karaokê",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Karaokê aos sábados no Deck 27; preço não informado — confira o @quiosque_deck27.",
+    "desc": "Karaokê — Deck 27 (Quiosque 27), em Peruíbe, no sábado, 26/12, às 15h. O karaokê acontece aos sábados. Confira o @quiosque_deck27.",
+    "scene": "show",
+    "start": "20261226T150000",
+    "handle": "@quiosque_deck27"
+  },
+  {
+    "id": "roda-samba-nova-era-caravelas37-26",
+    "title": "Roda de Samba com Grupo Nova Era",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "16h30",
+    "place": "Quiosque Caravelas 37",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Roda de samba no Quiosque Caravelas 37; preço não informado — confira o @quiosque_caravelas_37.",
+    "desc": "Roda de Samba com Grupo Nova Era — Quiosque Caravelas 37 (Peruíbe), no sábado, 26/12, às 16h30. Confira o @quiosque_caravelas_37.",
+    "scene": "show",
+    "start": "20261226T163000",
+    "handle": "@quiosque_caravelas_37"
+  },
+  {
+    "id": "camisa01-barao-26",
+    "title": "Camisa 01",
+    "date": "2026-12-26",
+    "dayLabel": "Sábado",
+    "time": "20h",
+    "place": "Barão da Breja",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Show no Barão da Breja; preço não informado — confira o @baraodabreja.bar.",
+    "desc": "Camisa 01 — Barão da Breja (Peruíbe), no sábado, 26/12, às 20h. Confira o @baraodabreja.bar.",
+    "scene": "show",
+    "start": "20261226T200000",
+    "handle": "@baraodabreja.bar"
+  },
+  {
+    "id": "sambinha-barao-27",
+    "title": "Sambinha do Barão: Buraco Quente + Nosso Brilho",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "18h",
+    "place": "Barão da Breja",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Samba",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Sambinha do Barão com Buraco Quente e Nosso Brilho; preço não informado — confira o @baraodabreja.bar.",
+    "desc": "Sambinha do Barão: Buraco Quente + Nosso Brilho — Barão da Breja (Peruíbe), no domingo, 27/12, às 18h. Confira o @baraodabreja.bar.",
+    "scene": "show",
+    "start": "20261227T180000",
+    "handle": "@baraodabreja.bar"
+  },
+  {
+    "id": "reveillon-aloha-costao-31",
+    "title": "Réveillon Aloha 2027",
+    "date": "2026-12-31",
+    "dayLabel": "Quinta-feira",
+    "time": "21h",
+    "place": "Praia do Costão",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Réveillon",
+      "Música",
+      "Praia"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "DJ Dantas, Almazen, DJ Beto, Samba do Mi Leva e Banda 4 Cilindros. Pista R$ 130, Área VIP R$ 170.",
+    "desc": "Réveillon Aloha 2027 — Praia do Costão (Peruíbe), na quinta, 31/12, às 21h. Atrações: DJ Dantas, Almazen, DJ Beto, Samba do Mi Leva e Banda 4 Cilindros. Pista R$ 130 e Área VIP R$ 170. Confira o @viradaaloha e o @ff_peruibe.",
+    "scene": "show",
+    "start": "20261231T210000",
+    "handle": "@viradaaloha e @ff_peruibe"
+  }
+];
+
+var FILTERS = [
+  { id:"tudo", label:"Tudo" },
+  { id:"hoje", label:"Hoje" },
+  { id:"amanha", label:"Amanhã" },
+  { id:"fds", label:"Fim de semana" },
+  { id:"gratis", label:"Grátis" },
+  { id:"musica", label:"Música" },
+  { id:"natal", label:"Natal" },
+  { id:"peruibe", label:"Peruíbe" },
+  { id:"regiao", label:"Região" }
+];
+
+/* Data da última atualização da agenda. ATUALIZAR esta linha a cada
+   atualização dos eventos: o selo no topo, o rodapé e o aviso de
+   agenda desatualizada são calculados a partir dela. */
+var AGENDA_UPDATED_AT = "2026-12-26";
+
+/* Hoje/amanhã/fim de semana pela data real do visitante, no fuso de Peruíbe.
+   Eventos de dias que já passaram nunca aparecem (ver matches/occurrences). */
+function todayInSaoPaulo(){
+  var parts = new Intl.DateTimeFormat("en-US", {
+    timeZone:"America/Sao_Paulo", year:"numeric", month:"2-digit", day:"2-digit"
+  }).formatToParts(new Date());
+  var v = {};
+  parts.forEach(function(p){ v[p.type] = p.value; });
+  return v.year+"-"+v.month+"-"+v.day;
+}
+function addDays(dateStr, n){
+  var p = dateStr.split("-");
+  var d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]+n, 12));
+  return d.toISOString().slice(0,10);
+}
+function dayOfWeek(dateStr){
+  var p = dateStr.split("-");
+  return new Date(Date.UTC(+p[0], +p[1]-1, +p[2], 12)).getUTCDay();
+}
+function computeWeekend(today){
+  var dow = dayOfWeek(today);
+  var sat = dow === 0 ? addDays(today,-1) : addDays(today, 6-dow);
+  return [sat, addDays(sat,1)];
+}
+var TODAY = todayInSaoPaulo();
+var TOMORROW = addDays(TODAY, 1);
+var WEEKEND = computeWeekend(TODAY);
+var state = { filter:"tudo", query:"", saved:{} };
+
+function sceneSVG(kind){
+  var sky = {
+    natal:["#123a5c","#1d5c7a"], show:["#3b1454","#7a1e5c"], iemanja:["#062f4d","#0e6b8c"],
+    coral:["#123a5c","#5c2a6b"], parada:["#7a2a12","#c2551e"], banda:["#0b4a41","#14665a"]
+  }[kind] || ["#0b4a41","#0e7c6b"];
+  var g = "g"+kind+Math.random().toString(36).slice(2,7);
+  var extras = "";
+  if(kind==="natal"||kind==="parada"){
+    extras =
+      '<circle cx="330" cy="34" r="15" fill="#ffe9b8"/>'+
+      '<g fill="#fff7e0"><circle cx="40" cy="26" r="2.4"/><circle cx="110" cy="16" r="2"/><circle cx="200" cy="30" r="2.4"/><circle cx="270" cy="18" r="2"/><circle cx="70" cy="52" r="2"/><circle cx="240" cy="56" r="2"/></g>'+
+      '<path d="M196 18 L224 66 L210 66 L234 104 L166 104 L190 66 L176 66 Z" fill="#0e7c6b"/>'+
+      '<rect x="194" y="104" width="12" height="12" fill="#7a4a21"/>'+
+      '<path d="M200 6 l3.4 7 7.6 1 -5.5 5.3 1.3 7.5 -6.8-3.6 -6.8 3.6 1.3-7.5 -5.5-5.3 7.6-1 Z" fill="#f59a23"/>'+
+      '<g><circle cx="192" cy="58" r="4" fill="#ff7a1a"/><circle cx="210" cy="76" r="4" fill="#ffd166"/><circle cx="188" cy="92" r="4" fill="#ef476f"/><circle cx="216" cy="96" r="4" fill="#4cc9f0"/></g>';
+    if(kind==="parada"){
+      extras += '<g><rect x="52" y="88" width="58" height="26" rx="6" fill="#c1272d"/><circle cx="66" cy="118" r="8" fill="#2b2b2b"/><circle cx="96" cy="118" r="8" fill="#2b2b2b"/><rect x="286" y="88" width="58" height="26" rx="6" fill="#0e7c6b"/><circle cx="300" cy="118" r="8" fill="#2b2b2b"/><circle cx="330" cy="118" r="8" fill="#2b2b2b"/></g>';
+    }
+  } else if(kind==="iemanja"){
+    extras =
+      '<circle cx="322" cy="36" r="18" fill="#fdf6e7"/><circle cx="314" cy="31" r="15" fill="'+sky[0]+'" opacity=".55"/>'+
+      '<g fill="#fff7e0"><circle cx="46" cy="24" r="2.2"/><circle cx="130" cy="16" r="2"/><circle cx="215" cy="28" r="2.2"/><circle cx="90" cy="48" r="1.8"/></g>'+
+      '<path d="M0 96 Q50 82 100 96 T200 96 T300 96 T400 96 L400 150 L0 150 Z" fill="#0e7c9c" opacity=".85"/>'+
+      '<path d="M0 116 Q50 103 100 116 T200 116 T300 116 T400 116 L400 150 L0 150 Z" fill="#7fd4e8" opacity=".8"/>'+
+      '<g fill="#ffffff"><circle cx="120" cy="106" r="4"/><circle cx="200" cy="98" r="3.4"/><circle cx="278" cy="108" r="4"/><circle cx="160" cy="124" r="3.4"/><circle cx="240" cy="126" r="3"/></g>'+
+      '<path d="M196 44 q10 -14 22 -6 q-4 12 -16 12 q10 2 12 12 q-14 2 -18 -18Z" fill="#fdf6e7" opacity=".95"/>';
+  } else if(kind==="show"||kind==="coral"||kind==="banda"){
+    extras =
+      '<circle cx="200" cy="128" r="52" fill="#f59a23" opacity=".9"/>'+
+      '<path d="M0 118 Q70 96 140 112 T280 112 T400 106 L400 150 L0 150 Z" fill="#07332e"/>'+
+      '<g fill="#fdf6e7" font-family="serif" font-weight="bold">'+
+        '<text x="66" y="62" font-size="42">♪</text>'+
+        '<text x="150" y="44" font-size="30">♫</text>'+
+        '<text x="252" y="58" font-size="38">♪</text>'+
+        '<text x="318" y="40" font-size="26">♬</text>'+
+      '</g>'+
+      '<g fill="#ffe9b8"><circle cx="40" cy="24" r="2.2"/><circle cx="120" cy="16" r="1.8"/><circle cx="300" cy="20" r="2.2"/><circle cx="360" cy="66" r="2"/></g>';
+    if(kind==="banda"){
+      extras += '<g stroke="#ffd166" stroke-width="5" fill="none" stroke-linecap="round"><path d="M96 92 h44 l20 -14 v28 l-20 -14"/><path d="M262 92 h44 l20 -14 v28 l-20 -14"/></g>';
+    }
+  }
+  return '<svg class="scene" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1">'+
+    '<stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>'+
+    '<rect width="400" height="150" fill="url(#'+g+')"/>'+extras+'</svg>';
+}
+
+function fmtDay(dateStr){
+  var p = dateStr.split("-");
+  return { d: parseInt(p[2],10), m: ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][parseInt(p[1],10)-1] };
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+var ICON_CLOCK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
+var ICON_PIN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>';
+
+function evEnd(ev){ return ev.endDate || ev.date; }
+function matches(ev){
+  if(evEnd(ev) < TODAY) return false;
+  var f = state.filter;
+  if(f==="hoje" && !(ev.date<=TODAY && TODAY<=evEnd(ev))) return false;
+  if(f==="amanha" && !(ev.date<=TOMORROW && TOMORROW<=evEnd(ev))) return false;
+  if(f==="fds" && !(ev.date<=WEEKEND[1] && evEnd(ev)>=WEEKEND[0])) return false;
+  if(f==="gratis" && !ev.free) return false;
+  if(f==="peruibe" && ev.region) return false;
+  if(f==="regiao" && !ev.region) return false;
+  if((f==="musica"||f==="natal") && ev.cats.indexOf(f)<0) return false;
+  if(state.query){
+    var q = state.query.toLowerCase();
+    var hay = (ev.title+" "+ev.place+" "+(ev.city||"")+" "+ev.tags.join(" ")).toLowerCase();
+    if(hay.indexOf(q)<0) return false;
+  }
+  return true;
+}
+
+function groupFloor(){
+  var f = TODAY;
+  if(state.filter==="amanha") f = TOMORROW;
+  if(state.filter==="fds" && WEEKEND[0]>f) f = WEEKEND[0];
+  return f;
+}
+function groupDay(ev){ var f = groupFloor(); return ev.date<f ? f : ev.date; }
+function occurrences(ev){
+  var from = ev.date, to = evEnd(ev);
+  if(state.filter==="hoje"){ from = to = TODAY; }
+  else if(state.filter==="amanha"){ from = to = TOMORROW; }
+  else if(state.filter==="fds"){
+    if(from<WEEKEND[0]) from = WEEKEND[0];
+    if(from<TODAY) from = TODAY;
+    if(to>WEEKEND[1]) to = WEEKEND[1];
+  } else if(from<TODAY) from = TODAY;
+  var out = [], d = from;
+  while(d<=to){
+    var copy = {}; for(var k in ev) copy[k] = ev[k];
+    copy._occ = d; out.push(copy);
+    d = addDays(d,1);
+  }
+  return out;
+}
+function occCount(ev, from, to){
+  var a = ev.date>from?ev.date:from, b = evEnd(ev)<to?evEnd(ev):to;
+  if(b<a) return 0;
+  return Math.round((Date.parse(b)-Date.parse(a))/86400000)+1;
+}
+function timeKey(ev){
+  var m = /([0-9]{1,2})h([0-9]{2})?/.exec(ev.time||"");
+  return m ? (+m[1])*60 + (+(m[2]||0)) : 9999;
+}
+function dayTag(dateStr){
+  if(dateStr===TODAY) return '<span class="when">Hoje</span>';
+  if(dateStr===TOMORROW) return '<span class="when">Amanhã</span>';
+  if(WEEKEND.indexOf(dateStr)>=0) return '<span class="when alt">Fim de semana</span>';
+  return '<span class="when alt">Próximos dias</span>';
+}
+
+function cardHTML(ev){
+  var fd = fmtDay(ev._occ||ev.date);
+  var saved = state.saved[ev.id] ? " saved" : "";
+  return '<article class="card" data-open="'+ev.id+'" tabindex="0" role="button" aria-label="Ver detalhes: '+esc(ev.title)+'">'+
+    '<div class="art">'+sceneSVG(ev.scene)+
+      '<div class="datebadge"><b>'+fd.d+'</b><span>'+fd.m+'</span></div>'+
+      (ev.free ? '<div class="freebadge">Grátis</div>' : '')+
+      '<div class="citybadge'+(ev.region?' regiao':'')+'">'+esc(ev.city||'Peruíbe')+'</div>'+
+      '<div class="artbrand">PERUÍBE EVENTOS</div>'+
+    '</div>'+
+    '<div class="cardbody">'+
+      '<h3>'+esc(ev.title)+'</h3>'+
+      '<div class="meta">'+ICON_CLOCK+'<span><span class="time">'+WEEKDAY_FULL[dayOfWeek(ev._occ||ev.date)]+' · '+ev.time+'</span></span></div>'+
+      '<div class="meta">'+ICON_PIN+'<span>'+esc(ev.place)+' — '+esc(ev.area)+'</span></div>'+
+      '<p class="note">'+esc(ev.note)+'</p>'+
+      '<div class="tags">'+ev.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div>'+
+      '<div class="cardfoot"><span class="see">Ver detalhes →</span>'+
+      '<button type="button" class="heart'+saved+'" data-save="'+ev.id+'" aria-label="'+(state.saved[ev.id]?"Remover dos salvos":"Salvar, quero ir")+': '+esc(ev.title)+'" aria-pressed="'+(!!state.saved[ev.id])+'">'+ICON_HEART+'</button></div>'+
+    '</div></article>';
+}
+
+function render(){
+  var list = [];
+  EVENTS.filter(matches).forEach(function(ev){ list = list.concat(occurrences(ev)); });
+  list.sort(function(a,b){
+    var ga = a._occ, gb = b._occ;
+    if(ga!==gb) return ga<gb?-1:1;
+    if(!!a.region!==!!b.region) return a.region?1:-1;
+    return timeKey(a)-timeKey(b);
+  });
+  var agenda = document.getElementById("agenda");
+  var line = document.getElementById("resultLine");
+  var label = FILTERS.filter(function(f){return f.id===state.filter;})[0].label;
+  line.innerHTML = list.length
+    ? "<b>"+list.length+"</b> "+(list.length===1?"evento":"eventos")+(state.filter==="tudo"&&!state.query?" na agenda":" em “"+esc(label)+"”"+(state.query?" para “"+esc(state.query)+"”":""))
+    : "";
+  if(!list.length){
+    var hasUpcoming = EVENTS.some(function(e){ return evEnd(e) >= TODAY; });
+    agenda.innerHTML = hasUpcoming
+      ? '<div class="empty"><h3>Nada por aqui com esse filtro</h3>'+
+        '<p>Não achamos evento combinando com a busca. Tenta outro dia ou limpa os filtros pra ver a agenda toda.</p>'+
+        '<button type="button" id="clearFilters">Ver a agenda toda</button></div>'
+      : '<div class="empty"><h3>Nenhum evento próximo na agenda</h3>'+
+        '<p>Os eventos desta agenda já passaram e a agenda está desatualizada (última atualização em '+longDate(AGENDA_UPDATED_AT)+'). Acompanhe o <a href="https://www.instagram.com/peruibe.eventos/" target="_blank" rel="noopener">@peruibe.eventos</a> no Instagram e no Facebook pra ver as próximas datas assim que forem anunciadas.</p></div>';
+    if(!hasUpcoming) return;
+    document.getElementById("clearFilters").addEventListener("click", function(){
+      state.filter="tudo"; state.query=""; document.getElementById("search").value=""; renderChips(); render();
+    });
+    return;
+  }
+  var html = "", currentDay = null, group = [];
+  function flush(){
+    if(!group.length) return;
+    var first = group[0], gdate = first._occ, fd = fmtDay(gdate);
+    var gLabel = WEEKDAY_FULL[dayOfWeek(gdate)];
+    var nPeruibe = group.filter(function(e){return !e.region;}).length;
+    var nRegiao = group.length - nPeruibe;
+    var split = (nPeruibe&&nRegiao) ? ' · '+nPeruibe+' em Peruíbe, '+nRegiao+' na região' : '';
+    html += '<section><div class="dayhead"><h2>'+gLabel+', '+fd.d+' de '+fd.m+'</h2>'+dayTag(gdate)+
+      '<span class="count">'+group.length+(group.length===1?" evento":" eventos")+split+'</span></div>'+
+      '<div class="grid">'+group.map(cardHTML).join("")+'</div></section>';
+    group = [];
+  }
+  list.forEach(function(ev){
+    var gday = ev._occ;
+    if(gday!==currentDay){ flush(); currentDay = gday; }
+    group.push(ev);
+  });
+  flush();
+  agenda.innerHTML = html;
+
+  agenda.querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(e){
+      if(e.target.closest("[data-save]")) return;
+      openSheet(el.getAttribute("data-open"));
+    });
+    el.addEventListener("keydown", function(e){
+      if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openSheet(el.getAttribute("data-open")); }
+    });
+  });
+  agenda.querySelectorAll("[data-save]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var id = btn.getAttribute("data-save");
+      state.saved[id] = !state.saved[id];
+      renderSaved(); render();
+    });
+  });
+}
+
+function renderSaved(){
+  var n = Object.keys(state.saved).filter(function(k){return state.saved[k];}).length;
+  var el = document.getElementById("savedCount");
+  el.className = "savedcount"+(n?" on":"");
+  el.textContent = n ? "♥ "+n+(n===1?" salvo":" salvos") : "";
+}
+
+function renderChips(){
+  document.getElementById("chips").innerHTML = FILTERS.map(function(f){
+    return '<button type="button" class="chip'+(state.filter===f.id?" active":"")+'" data-filter="'+f.id+'" aria-pressed="'+(state.filter===f.id)+'">'+f.label+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-filter]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.filter = btn.getAttribute("data-filter");
+      renderChips(); render();
+    });
+  });
+  /* Card de contagem do topo acompanha o filtro ativo. */
+  document.querySelectorAll("[data-stat-filter]").forEach(function(btn){
+    var on = state.filter===btn.getAttribute("data-stat-filter");
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on);
+  });
+}
+
+/* Clicar num card de contagem do topo (hoje / fim de semana / agenda toda):
+   aplica o filtro dele, limpa a busca pra lista bater com o número do card
+   e rola até os eventos, parando logo abaixo da barra de filtros fixa. */
+function goToFilter(filterId){
+  state.filter = filterId;
+  state.query = "";
+  document.getElementById("search").value = "";
+  renderChips(); render();
+  var agenda = document.getElementById("agenda");
+  requestAnimationFrame(function(){
+    var toolbar = document.querySelector(".toolbar");
+    var y = window.scrollY + agenda.getBoundingClientRect().top
+      - (toolbar ? toolbar.offsetHeight : 0) - 8;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(y, 0), behavior: reduced ? "auto" : "smooth" });
+    agenda.focus({ preventScroll: true });
+  });
+}
+document.querySelectorAll("[data-stat-filter]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    goToFilter(btn.getAttribute("data-stat-filter"));
+  });
+});
+
+function openSheet(id){
+  var ev = EVENTS.filter(function(e){return e.id===id;})[0];
+  if(!ev) return;
+  var fd = fmtDay(ev.date);
+  var maps = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ev.place+", "+(ev.city||"Peruíbe")+", SP");
+  document.getElementById("sheet").innerHTML =
+    '<div class="art">'+sceneSVG(ev.scene)+
+      '<div class="datebadge"><b>'+fd.d+'</b><span>'+fd.m+'</span></div>'+
+      (ev.free ? '<div class="freebadge">Grátis</div>' : '')+
+      '<div class="citybadge'+(ev.region?' regiao':'')+'">'+esc(ev.city||'Peruíbe')+'</div>'+
+      '<div class="artbrand">PERUÍBE EVENTOS · @peruibe.eventos</div>'+
+      '<button type="button" class="closebtn" id="closeSheet" aria-label="Fechar">✕</button>'+
+    '</div>'+
+    '<div class="sheetbody">'+
+      '<h3 id="sheetTitle">'+esc(ev.title)+'</h3>'+
+      '<div class="meta">'+ICON_CLOCK+'<span><span class="time">'+ev.dayLabel+', '+fd.d+' de '+fd.m+(ev.endDate?' a '+fmtDay(ev.endDate).d+' de '+fmtDay(ev.endDate).m:'')+' · '+ev.time+'</span></span></div>'+
+      '<div class="meta">'+ICON_PIN+'<span>'+esc(ev.place)+' — '+esc(ev.area)+'</span></div>'+
+      '<div class="tags">'+ev.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div>'+
+      '<p class="desc">'+esc(ev.desc)+'</p>'+
+      '<div class="actions">'+
+        '<a class="primary" href="'+maps+'" target="_blank" rel="noopener">Como chegar</a>'+
+        '<button type="button" id="addCal">Adicionar à agenda</button>'+
+        '<button type="button" id="sheetSave">'+(state.saved[ev.id]?"♥ Salvo":"♡ Quero ir")+'</button>'+
+        (ev.source ? '<a href="'+ev.source+'" target="_blank" rel="noopener">Post original'+(ev.handle?' · '+esc(ev.handle):'')+'</a>' : '')+
+      '</div>'+
+    '</div>';
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("closeSheet").addEventListener("click", closeSheet);
+  document.getElementById("addCal").addEventListener("click", function(){ downloadICS(ev); });
+  document.getElementById("sheetSave").addEventListener("click", function(){
+    state.saved[ev.id] = !state.saved[ev.id];
+    renderSaved(); render(); openSheet(id);
+  });
+}
+function closeSheet(){ document.getElementById("overlay").classList.remove("open"); }
+document.getElementById("overlay").addEventListener("click", function(e){ if(e.target===this) closeSheet(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
+
+function downloadICS(ev){
+  var lines;
+  if(ev.start){
+    var end = ev.start.slice(0,8)+"T"+String(parseInt(ev.start.slice(9,11),10)+2).padStart(2,"0")+ev.start.slice(11);
+    lines = ["DTSTART:"+ev.start,"DTEND:"+end];
+  } else {
+    var d0 = (ev.date<TODAY?TODAY:ev.date).replace(/-/g,"");
+    var d1 = addDays(ev.endDate||ev.date,1).replace(/-/g,"");
+    lines = ["DTSTART;VALUE=DATE:"+d0,"DTEND;VALUE=DATE:"+d1];
+  }
+  var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Peruibe Eventos//Agenda//PT-BR","BEGIN:VEVENT",
+    "UID:"+ev.id+"@peruibe.eventos"].concat(lines).concat([
+    "SUMMARY:"+ev.title,"LOCATION:"+ev.place+", "+(ev.city||"Peruíbe")+", SP",
+    "DESCRIPTION:"+ev.desc+" (via Peruíbe Eventos @peruibe.eventos)",
+    "END:VEVENT","END:VCALENDAR"]).join("\r\n");
+  var blob = new Blob([ics], {type:"text/calendar"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = ev.id+".ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+
+document.getElementById("search").addEventListener("input", function(e){
+  state.query = e.target.value.trim(); render();
+});
+
+var WEEKDAY_ABBR = ["dom","seg","ter","qua","qui","sex","sáb"];
+var WEEKDAY_FULL = ["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+function shortDate(dateStr){
+  var p = dateStr.split("-");
+  return WEEKDAY_ABBR[dayOfWeek(dateStr)]+" "+p[2]+"/"+p[1];
+}
+function longDate(dateStr){
+  var p = dateStr.split("-");
+  var months = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  return parseInt(p[2],10)+" de "+months[parseInt(p[1],10)-1]+" de "+p[0];
+}
+function diffDays(from, to){
+  return Math.round((Date.parse(to)-Date.parse(from))/86400000);
+}
+
+function renderStats(){
+  var upcoming = EVENTS.filter(function(e){ return evEnd(e) >= TODAY; });
+  document.getElementById("statToday").textContent = EVENTS.filter(function(e){return e.date<=TODAY&&TODAY<=evEnd(e);}).length;
+  document.getElementById("statTodayLabel").textContent = "hoje, "+shortDate(TODAY);
+  document.getElementById("statWeekend").textContent = upcoming.reduce(function(n,e){return n+occCount(e,WEEKEND[0]>TODAY?WEEKEND[0]:TODAY,WEEKEND[1]);},0);
+  document.getElementById("statWeek").textContent = upcoming.reduce(function(n,e){return n+occCount(e,TODAY,"9999-12-31");},0);
+  if(upcoming.length){
+    var lastDate = upcoming.map(evEnd).sort().pop();
+    document.getElementById("statWeekLabel").textContent =
+      lastDate === TODAY ? "na agenda de hoje" : "até "+shortDate(lastDate);
+  } else {
+    document.getElementById("statWeekLabel").textContent = "na agenda";
+  }
+}
+
+/* Selo de atualização + aviso quando a agenda defasa.
+   Atualizada hoje ou ontem: selo normal. Com 2+ dias sem atualização,
+   ou sem nenhum evento futuro, o selo fica âmbar e aparece o aviso. */
+function renderFreshness(){
+  var age = diffDays(AGENDA_UPDATED_AT, TODAY);
+  var hasUpcoming = EVENTS.some(function(e){ return evEnd(e) >= TODAY; });
+  var stale = age >= 2 || !hasUpcoming;
+  var pill = document.getElementById("freshPill");
+  pill.className = "freshpill"+(stale ? " stale" : "");
+  document.getElementById("freshText").textContent =
+    age === 0 ? "Agenda atualizada hoje, "+longDate(AGENDA_UPDATED_AT)
+    : age === 1 ? "Agenda atualizada ontem, "+longDate(AGENDA_UPDATED_AT)
+    : age > 1 ? "Agenda atualizada em "+longDate(AGENDA_UPDATED_AT)+" · há "+age+" dias"
+    : "Agenda atualizada em "+longDate(AGENDA_UPDATED_AT);
+  var banner = document.getElementById("staleBanner");
+  if(stale){
+    banner.hidden = false;
+    banner.innerHTML = "<b>Agenda desatualizada.</b> A última atualização foi em "+
+      longDate(AGENDA_UPDATED_AT)+(age > 1 ? " (há "+age+" dias)" : "")+
+      ", então pode faltar evento novo ou mudança de horário — e um dia sem evento aqui não quer dizer que não tem nada na cidade. "+
+      'Confira as novidades no <a href="https://www.instagram.com/peruibe.eventos/" target="_blank" rel="noopener">Instagram @peruibe.eventos</a> '+
+      'e na <a href="https://www.facebook.com/profile.php?id=61597392427120" target="_blank" rel="noopener">Página do Facebook</a>.';
+  } else {
+    banner.hidden = true;
+    banner.innerHTML = "";
+  }
+  document.getElementById("fineprint").textContent =
+    "Agenda atualizada em "+longDate(AGENDA_UPDATED_AT)+
+    ", com Peruíbe em destaque e a região (Praia Grande, Itanhaém, Guarujá e Santos) logo depois, dia a dia. "+
+    "Horários e locais podem mudar por chuva ou decisão do organizador — confira o perfil do lugar antes de sair.";
+}
+
+/* Virada de dia com a página aberta: recalcula hoje/amanhã/fim de semana,
+   esconde o dia que passou e reavalia o aviso de desatualização. */
+function checkDayRollover(){
+  var now = todayInSaoPaulo();
+  if(now === TODAY) return;
+  TODAY = now;
+  TOMORROW = addDays(TODAY, 1);
+  WEEKEND = computeWeekend(TODAY);
+  renderStats();
+  renderFreshness();
+  render();
+}
+setInterval(checkDayRollover, 30000);
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden) checkDayRollover();
+});
+
+renderStats();
+renderFreshness();
+renderChips();
+render();
+</script>
+</body>
+</html>
