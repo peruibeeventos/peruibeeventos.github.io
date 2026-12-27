@@ -70,6 +70,51 @@
   }
   .hero h1 .hl{color:var(--sun)}
   .hero p{margin:0;max-width:56ch;color:#e8f0e4;font-size:1.02rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:stretch}
+  .roteiro-top{
+    display:flex;align-items:center;gap:14px;flex:1 1 400px;max-width:560px;min-height:68px;
+    margin:0;padding:12px 18px 12px 14px;border:2px solid rgba(253,246,231,.85);
+    border-radius:999px;background:linear-gradient(135deg,var(--sun2),var(--sun));
+    color:#2a1503;text-align:left;box-shadow:0 12px 30px rgba(255,122,26,.38);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .roteiro-top:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(255,122,26,.45)}
+  .roteiro-top:active{transform:translateY(0)}
+  .roteiro-top:focus-visible{outline:3px solid #fdf6e7;outline-offset:3px}
+  .roteiro-top.active{box-shadow:0 0 0 3px #fdf6e7,0 14px 32px rgba(255,122,26,.45)}
+  .roteiro-top-heart{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--sea);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:1.45rem;line-height:1;
+  }
+  .roteiro-top-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+  .roteiro-top-text strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;line-height:1.1}
+  .roteiro-top-text small{font-size:.88rem;font-weight:600;color:rgba(42,21,3,.82);line-height:1.25}
+  .roteiro-top-count{
+    flex:0 0 auto;min-width:44px;height:44px;padding:0 10px;border-radius:999px;
+    background:#fdf6e7;color:#8a3d00;display:inline-flex;align-items:center;justify-content:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;font-weight:800;line-height:1;
+  }
+  .roteiro-top-arrow{flex:0 0 auto;font-size:1.25rem;font-weight:800}
+  .whats-top{
+    display:flex;align-items:center;gap:14px;flex:1 1 300px;max-width:440px;min-height:68px;
+    padding:12px 18px 12px 14px;border:2px solid rgba(253,246,231,.85);border-radius:999px;
+    background:linear-gradient(135deg,#128c4b,#1da851);color:#fff;text-decoration:none;
+    box-shadow:0 12px 30px rgba(18,140,75,.38);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .whats-top:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(18,140,75,.45)}
+  .whats-top:active{transform:translateY(0)}
+  .whats-top:focus-visible{outline:3px solid #fdf6e7;outline-offset:3px}
+  .whats-top-icon{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#fdf6e7;color:#128c4b;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .whats-top-icon svg{width:26px;height:26px}
+  .whats-top-text{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+  .whats-top-text strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.28rem;line-height:1.1}
+  .whats-top-text small{font-size:.88rem;font-weight:600;color:rgba(255,255,255,.92);line-height:1.25}
+  .whats-top-arrow{flex:0 0 auto;font-size:1.25rem;font-weight:800}
+  @media (prefers-reduced-motion: reduce){ .roteiro-top,.whats-top{transition:none} .roteiro-top:hover,.whats-top:hover{transform:none} }
   .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .stat{
     background:rgba(253,246,231,.1);border:1px solid rgba(253,246,231,.28);
@@ -126,12 +171,19 @@
     background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;white-space:nowrap;
   }
   .savedcount.on{display:inline-flex}
+  .savedcount:hover{border-color:var(--sun2)}
+  .savedcount:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .chip{
     border:1.5px solid var(--line);background:var(--card);color:var(--ink);
     border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;
   }
   .chip:hover{border-color:var(--teal)}
+  .chip[data-filter="roteiro"]{
+    border:2px solid var(--sun2);background:rgba(255,122,26,.14);color:var(--sun2);
+    font-weight:800;font-size:.98rem;padding:9px 18px;box-shadow:0 4px 14px rgba(255,122,26,.22);
+  }
+  .chip[data-filter="roteiro"].active{background:var(--sun2);border-color:var(--sun2);color:#fff}
   .chip.active{background:var(--sea2);border-color:var(--sea2);color:#fdf6e7}
   @media (prefers-color-scheme: dark){ .chip.active{background:var(--sun);border-color:var(--sun);color:#23160a} }
   .resultline{margin:14px 0 0;color:var(--muted);font-size:.92rem}
@@ -187,14 +239,58 @@
   .note{font-size:.9rem;color:var(--muted);margin:0}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
   .tag{background:var(--chip);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;color:var(--ink)}
-  .cardfoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
   .see{font-weight:700;color:var(--teal);font-size:.94rem}
+  .footbtns{display:flex;align-items:center;gap:8px;margin-left:auto}
   .heart{
     border:1.5px solid var(--line);background:transparent;border-radius:999px;
     width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
   }
+  .heart:hover{border-color:var(--sun2);color:var(--sun2)}
   .heart.saved{color:var(--sun2);border-color:var(--sun2);background:rgba(255,122,26,.1)}
+  .heart.saved svg{fill:currentColor}
   .heart svg{width:20px;height:20px}
+  .calbtn{
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:8px 14px;
+    border:1.5px solid var(--teal);border-radius:999px;background:transparent;color:var(--teal);
+    font-weight:700;font-size:.88rem;
+  }
+  .calbtn:hover{background:var(--chip)}
+  .calbtn:focus-visible,.heart:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .calbtn svg{flex:0 0 auto}
+  a.calbtn{text-decoration:none}
+  .calbtn.gcal{background:var(--teal);border-color:var(--teal);color:#fff}
+  .calbtn.gcal:hover{background:var(--sea2)}
+  .calbtn.ics{padding:8px 11px;font-size:.82rem;color:var(--muted)}
+
+  /* ---------- meu roteiro ---------- */
+  .roteirobar{
+    margin-top:24px;border-radius:20px;padding:20px 22px;color:#fdf6e7;
+    background:linear-gradient(150deg,var(--sea) 0%,var(--sea2) 70%,#0d5c4d 100%);
+    box-shadow:var(--shadow);
+  }
+  .roteirobar h2{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;margin:0 0 6px;font-weight:800}
+  .roteirobar p{margin:0;color:#d8e6da;font-size:.96rem;max-width:58ch}
+  .roteiroactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .roteiroactions button,.roteiroactions a{
+    flex:1 1 210px;min-height:50px;border-radius:999px;padding:12px 18px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;text-align:center;
+  }
+  .roteiroactions .whats{background:#1da851;border:1.5px solid #1da851;color:#fff}
+  .roteiroactions .whats:hover{background:#178a42}
+  .roteiroactions .allcal{background:transparent;border:1.5px solid rgba(253,246,231,.55);color:#fdf6e7}
+  .roteiroactions .allcal:hover{background:rgba(253,246,231,.14)}
+  .roteiroactions button:focus-visible,.roteiroactions a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .empty .heartdemo{color:var(--sun2);font-size:1.1em}
+  .igrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .iglink{
+    display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 13px;
+    border:1.5px solid var(--line);border-radius:999px;color:var(--teal);
+    font-weight:700;font-size:.88rem;text-decoration:none;
+  }
+  .iglink:hover{border-color:var(--teal);background:var(--chip)}
+  .iglink:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .iglink svg{flex:0 0 auto}
 
   .empty{
     text-align:center;padding:56px 20px;color:var(--muted);
@@ -252,6 +348,8 @@
   }
   .actions .primary{background:var(--sun2);border-color:var(--sun2);color:#fff}
   .actions .primary:hover{background:var(--sun)}
+  .actions button.saved{border-color:var(--sun2);color:var(--sun2);background:rgba(255,122,26,.1)}
+  .sheetnote{color:var(--muted);font-size:.9rem;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -284,6 +382,19 @@
     <div class="hero">
       <h1>O que tem pra <span class="hl">hoje</span> em Peruíbe?</h1>
       <p>Todos os eventos de Peruíbe e da região num lugar só — data, horário e local, sem precisar caçar post em dezenas de perfis. A gente monitora os lugares e monta a agenda pra você só escolher onde ir.</p>
+      <div class="hero-actions">
+        <button type="button" class="roteiro-top" id="roteiroTop" aria-pressed="false" aria-label="Meu roteiro, nenhum evento favoritado ainda. Ver meu roteiro">
+          <span class="roteiro-top-heart" aria-hidden="true">♥</span>
+          <span class="roteiro-top-text"><strong>Meu roteiro</strong><small id="roteiroTopHint">Toque no ♥ de um evento pra montar o seu</small></span>
+          <span class="roteiro-top-count" id="roteiroTopCount" aria-hidden="true">0</span>
+          <span class="roteiro-top-arrow" aria-hidden="true">↓</span>
+        </button>
+        <a class="whats-top" href="https://whatsapp.com/channel/0029Vb9eX3q4dTnCDWOerX2g" target="_blank" rel="noopener" aria-label="Alertas no WhatsApp: seguir o canal do Peruíbe Eventos (abre em nova aba)">
+          <span class="whats-top-icon" aria-hidden="true"><svg viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14 6.9-4.8 6-18.4 18-18.4 43.8 0 25.8 18.8 50.8 21.4 54.3 2.6 3.4 37.1 56.6 89.8 79.4 35.2 15.2 35.2 12.2 41.5 10.2 6.3-2 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></span>
+          <span class="whats-top-text"><strong>Alertas no WhatsApp</strong><small>Siga o canal e receba os eventos do dia</small></span>
+          <span class="whats-top-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
       <div class="hero-stats">
         <button type="button" class="stat" data-stat-filter="hoje" aria-pressed="false"><b id="statToday">–</b><span id="statTodayLabel">hoje</span><span class="statgo">Ver eventos <span aria-hidden="true">↓</span></span></button>
         <button type="button" class="stat" data-stat-filter="fds" aria-pressed="false"><b id="statWeekend">–</b><span>no fim de semana</span><span class="statgo">Ver eventos <span aria-hidden="true">↓</span></span></button>
@@ -306,7 +417,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
         <input id="search" type="search" placeholder="Buscar evento, lugar ou cidade…" aria-label="Buscar evento ou lugar">
       </div>
-      <span class="savedcount" id="savedCount" aria-live="polite"></span>
+      <button type="button" class="savedcount" id="savedCount" aria-live="polite" title="Ver meu roteiro"></button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filtrar eventos"></div>
     <p class="resultline" id="resultLine" aria-live="polite"></p>
@@ -2603,8 +2714,8 @@ var EVENTS = [
       "gratis"
     ],
     "free": true,
-    "note": "Show gratuito na Praça da Matriz, na programação oficial Natal na Praia.",
-    "desc": "Cia. Arte e a Essência na Praça da Matriz no domingo 27/12, às 20h30, na programação oficial Natal na Praia da Prefeitura de Peruíbe. Entrada gratuita.",
+    "note": "Show gratuito na Praça da Matriz, na programação oficial Natal na Praia. A programação de hoje também traz a Orquestra Livre de Peruíbe (Shows de Natal, @culturaperuibe).",
+    "desc": "Cia. Arte e a Essência na Praça da Matriz no domingo 27/12, às 20h30, na programação oficial Natal na Praia da Prefeitura de Peruíbe. Entrada gratuita. A programação de hoje também traz a Orquestra Livre de Peruíbe (Shows de Natal, @culturaperuibe).",
     "scene": "coral",
     "start": "20261227T203000",
     "source": "https://www.instagram.com/prefeituradeperuibe/p/Dg8L4d9mN1z/",
@@ -3670,12 +3781,12 @@ var EVENTS = [
   },
   {
     "id": "cidade-baixa-filhos-terral-27",
-    "title": "Cidade Baixa e Filhos",
+    "title": "Cidade Baixa + Filhos do Soul",
     "date": "2026-12-27",
     "dayLabel": "Domingo",
-    "time": "horário a confirmar",
-    "place": "Quiosque Terral",
-    "area": "Peruíbe",
+    "time": "13h",
+    "place": "Terral Quiosque 31",
+    "area": "Av. Mário Covas, 3000 · Peruíbe",
     "city": "Peruíbe",
     "region": false,
     "tags": [
@@ -3686,9 +3797,10 @@ var EVENTS = [
       "musica"
     ],
     "free": false,
-    "note": "Horário não informado no story — confira o @quiosque.terral.",
-    "desc": "Cidade Baixa e Filhos no Quiosque Terral (Peruíbe) no domingo, 27/12, com horário a confirmar (o story não informava o horário). Confira o @quiosque.terral.",
+    "note": "Preço não informado — confira o @quiosque.terral.",
+    "desc": "Cidade Baixa + Filhos do Soul — Terral Quiosque 31 (Av. Mário Covas, 3000 · Peruíbe), no domingo, 27/12, às 13h. Confira o @quiosque.terral.",
     "scene": "show",
+    "start": "20261227T130000",
     "handle": "@quiosque.terral"
   },
   {
@@ -3880,25 +3992,27 @@ var EVENTS = [
   },
   {
     "id": "luke-stone-aloha-28",
-    "title": "Luke Stone e Trio",
+    "title": "Luke Stone e Trio — Festival Summer Rock on the Beach",
     "date": "2026-12-28",
     "dayLabel": "Segunda-feira",
-    "time": "horário a confirmar",
+    "time": "a partir das 14h",
     "place": "Quiosque Aloha 23",
-    "area": "Av. Gov. Mário Covas Jr., 2420 · Peruíbe",
+    "area": "Av. Governador Mário Covas Jr., 2420 · Peruíbe",
     "city": "Peruíbe",
     "region": false,
     "tags": [
       "Música",
+      "Rock",
       "Quiosque"
     ],
     "cats": [
       "musica"
     ],
     "free": false,
-    "note": "Horário não informado no story — confira o @quiosquealoha23.",
-    "desc": "Luke Stone e Trio no Quiosque Aloha 23 (Av. Gov. Mário Covas Jr., 2420 · Peruíbe) na segunda-feira, 28/12, com horário a confirmar (o story não informava o horário). Confira o @quiosquealoha23.",
+    "note": "Festival Summer Rock on the Beach; preço não informado — confira o @quiosquealoha23.",
+    "desc": "Luke Stone e Trio — Festival Summer Rock on the Beach, no Quiosque Aloha 23 (Av. Governador Mário Covas Jr., 2420 · Peruíbe), na segunda-feira, 28/12, a partir das 14h. Confira o @quiosquealoha23.",
     "scene": "show",
+    "start": "20261228T140000",
     "handle": "@quiosquealoha23"
   },
   {
@@ -5024,7 +5138,7 @@ var EVENTS = [
     "title": "Sambinha do Barão: Buraco Quente + Nosso Brilho",
     "date": "2026-12-27",
     "dayLabel": "Domingo",
-    "time": "18h",
+    "time": "a partir das 13h",
     "place": "Barão da Breja",
     "area": "Peruíbe",
     "city": "Peruíbe",
@@ -5038,10 +5152,10 @@ var EVENTS = [
       "musica"
     ],
     "free": false,
-    "note": "Sambinha do Barão com Buraco Quente e Nosso Brilho; preço não informado — confira o @baraodabreja.bar.",
-    "desc": "Sambinha do Barão: Buraco Quente + Nosso Brilho — Barão da Breja (Peruíbe), no domingo, 27/12, às 18h. Confira o @baraodabreja.bar.",
+    "note": "Story mais novo da casa anuncia a partir das 13h (post anterior dizia 18h) — confira o @baraodabreja.bar antes de ir.",
+    "desc": "Sambinha do Barão: Buraco Quente + Nosso Brilho — Barão da Breja (Peruíbe), no domingo, 27/12, a partir das 13h. Story mais novo da casa anuncia a partir das 13h (post anterior dizia 18h) — confira o @baraodabreja.bar antes de ir.",
     "scene": "show",
-    "start": "20261227T180000",
+    "start": "20261227T130000",
     "handle": "@baraodabreja.bar"
   },
   {
@@ -5068,10 +5182,203 @@ var EVENTS = [
     "scene": "show",
     "start": "20261231T210000",
     "handle": "@viradaaloha e @ff_peruibe"
+  },
+  {
+    "id": "sampagode013-quiosque10-27",
+    "title": "Sampagode 013",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "12h",
+    "place": "Quiosque 10",
+    "area": "Av. Governador Mário Covas Jr., 1630 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosque10.peruibe.",
+    "desc": "Sampagode 013 — Quiosque 10 (Av. Governador Mário Covas Jr., 1630 · Peruíbe), no domingo, 27/12, às 12h. Confira o @quiosque10.peruibe.",
+    "scene": "show",
+    "start": "20261227T120000",
+    "handle": "@quiosque10.peruibe"
+  },
+  {
+    "id": "karaoke-roger-garcia-ikigai-27",
+    "title": "Karaokê com Roger Garcia e Amigos (Tardezinha)",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "13h",
+    "place": "Ikigai Mio — Quiosque 18",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Karaokê",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @ikigai_mio_18.",
+    "desc": "Karaokê com Roger Garcia e Amigos (Tardezinha) — Ikigai Mio, Quiosque 18 (Peruíbe), no domingo, 27/12, às 13h. Confira o @ikigai_mio_18.",
+    "scene": "show",
+    "start": "20261227T130000",
+    "handle": "@ikigai_mio_18"
+  },
+  {
+    "id": "banda-sirena-stella-maris-27",
+    "title": "Banda Sirena",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "17h",
+    "place": "Quiosque Stella Maris",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Quiosque"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @quiosquestellamaris.",
+    "desc": "Banda Sirena — Quiosque Stella Maris (Peruíbe), no domingo, 27/12, às 17h. Confira o @quiosquestellamaris.",
+    "scene": "show",
+    "start": "20261227T170000",
+    "handle": "@quiosquestellamaris"
+  },
+  {
+    "id": "feira-artesanato-praca-florida-27",
+    "title": "Feira de Artesanato",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "17h30",
+    "place": "Praça Flórida",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Feira",
+      "Artesanato"
+    ],
+    "cats": [],
+    "free": false,
+    "note": "Preço não informado — confira o @culturaperuibe.",
+    "desc": "Feira de Artesanato — Praça Flórida (Peruíbe), no domingo, 27/12, às 17h30. Confira o @culturaperuibe.",
+    "scene": "show",
+    "start": "20261227T173000",
+    "handle": "@culturaperuibe"
+  },
+  {
+    "id": "tardezinha-mare-encontro-certo-27",
+    "title": "Tardezinha do Maré: Grupo Encontro Certo",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "18h30",
+    "place": "Maré Peruíbe",
+    "area": "Av. São João, 220 · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Bar"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @mare.peruibe.",
+    "desc": "Tardezinha do Maré com o Grupo Encontro Certo — Maré Peruíbe (Av. São João, 220 · Peruíbe), no domingo, 27/12, às 18h30. Confira o @mare.peruibe.",
+    "scene": "show",
+    "start": "20261227T183000",
+    "handle": "@mare.peruibe"
+  },
+  {
+    "id": "confisco-sabor-mar-27",
+    "title": "Confisco (cover Charlie Brown Jr.) — Festival Sabor & Mar",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "20h",
+    "place": "Arena do Parque Turístico (Praça de Eventos)",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Grátis"
+    ],
+    "cats": [
+      "musica",
+      "gratis"
+    ],
+    "free": true,
+    "note": "Show gratuito no Festival Sabor & Mar, na Arena do Parque Turístico.",
+    "desc": "Confisco (cover Charlie Brown Jr.) — Festival Sabor & Mar, na Arena do Parque Turístico (Praça de Eventos · Peruíbe), no domingo, 27/12, às 20h. Entrada gratuita. Confira o @prefeituradeperuibe.",
+    "scene": "show",
+    "start": "20261227T200000",
+    "handle": "@prefeituradeperuibe"
+  },
+  {
+    "id": "rv-rock-praca-florida-27",
+    "title": "RV Rock",
+    "date": "2026-12-27",
+    "dayLabel": "Domingo",
+    "time": "20h30",
+    "place": "Praça Flórida",
+    "area": "Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Preço não informado — confira o @culturaperuibe.",
+    "desc": "RV Rock — Praça Flórida (Peruíbe), no domingo, 27/12, às 20h30. Confira o @culturaperuibe.",
+    "scene": "show",
+    "start": "20261227T203000",
+    "handle": "@culturaperuibe"
+  },
+  {
+    "id": "round3-vikings-30",
+    "title": "Banda Round3 (tributo Mamonas Assassinas)",
+    "date": "2026-12-30",
+    "dayLabel": "Quarta-feira",
+    "time": "21h",
+    "place": "Vikings Pub Beer",
+    "area": "Orla · Peruíbe",
+    "city": "Peruíbe",
+    "region": false,
+    "tags": [
+      "Música",
+      "Rock"
+    ],
+    "cats": [
+      "musica"
+    ],
+    "free": false,
+    "note": "Tributo a Mamonas Assassinas; entrada R$ 10 — confira o @vikingspubbeer.",
+    "desc": "Banda Round3 (tributo Mamonas Assassinas) — Vikings Pub Beer (Orla · Peruíbe), na quarta-feira, 30/12, às 21h. Entrada R$ 10. Confira o @vikingspubbeer.",
+    "scene": "show",
+    "start": "20261230T210000",
+    "handle": "@vikingspubbeer"
   }
 ];
 
 var FILTERS = [
+  { id:"roteiro", label:"♥ Meu roteiro" },
   { id:"tudo", label:"Tudo" },
   { id:"hoje", label:"Hoje" },
   { id:"amanha", label:"Amanhã" },
@@ -5086,7 +5393,7 @@ var FILTERS = [
 /* Data da última atualização da agenda. ATUALIZAR esta linha a cada
    atualização dos eventos: o selo no topo, o rodapé e o aviso de
    agenda desatualizada são calculados a partir dela. */
-var AGENDA_UPDATED_AT = "2026-12-26";
+var AGENDA_UPDATED_AT = "2026-12-27";
 
 /* Hoje/amanhã/fim de semana pela data real do visitante, no fuso de Peruíbe.
    Eventos de dias que já passaram nunca aparecem (ver matches/occurrences). */
@@ -5115,7 +5422,40 @@ function computeWeekend(today){
 var TODAY = todayInSaoPaulo();
 var TOMORROW = addDays(TODAY, 1);
 var WEEKEND = computeWeekend(TODAY);
-var state = { filter:"tudo", query:"", saved:{} };
+/* Favoritos ("Meu roteiro") ficam salvos no navegador do visitante,
+   pra continuarem lá na próxima visita. Só os ids dos eventos. */
+var SAVED_KEY = "peruibe-eventos:meu-roteiro:v1";
+function loadSaved(){
+  var saved = {};
+  try{
+    var raw = window.localStorage.getItem(SAVED_KEY);
+    var ids = raw ? JSON.parse(raw) : [];
+    if(ids && typeof ids === "object" && !Array.isArray(ids)) ids = Object.keys(ids);
+    (ids || []).forEach(function(id){
+      var ev = EVENTS.filter(function(e){ return e.id === id; })[0];
+      if(ev && (ev.endDate || ev.date) >= TODAY) saved[id] = true;
+    });
+  }catch(e){ /* navegador sem storage: favoritos valem só nesta visita */ }
+  return saved;
+}
+function persistSaved(){
+  try{
+    window.localStorage.setItem(SAVED_KEY, JSON.stringify(
+      Object.keys(state.saved).filter(function(k){ return state.saved[k]; })));
+  }catch(e){ /* idem */ }
+}
+function toggleSaved(id){
+  state.saved[id] = !state.saved[id];
+  if(!state.saved[id]) delete state.saved[id];
+  persistSaved();
+  renderSaved();
+  renderChips();
+  render();
+}
+function savedCount(){
+  return Object.keys(state.saved).filter(function(k){ return state.saved[k]; }).length;
+}
+var state = { filter:"tudo", query:"", saved:loadSaved() };
 
 function sceneSVG(kind){
   var sky = {
@@ -5173,6 +5513,27 @@ function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/
 var ICON_CLOCK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
 var ICON_PIN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9Z"/></svg>';
+var ICON_IG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
+var ICON_CAL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v6M9 16h6"/></svg>';
+var ICON_WHATS = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>';
+
+/* @ da fonte já registrado no evento ("handle"). Sem @ confirmado,
+   nenhum botão é mostrado — nunca inventar perfil. Aceita mais de um
+   @ no mesmo campo (ex.: "@viradaaloha e @ff_peruibe"). */
+function igHandles(ev){
+  if(!ev.handle) return [];
+  var found = String(ev.handle).match(/@[A-Za-z0-9._]+/g) || [];
+  return found.map(function(h){ return h.slice(1); });
+}
+function igLinksHTML(ev){
+  var hs = igHandles(ev);
+  if(!hs.length) return "";
+  return '<div class="igrow">'+hs.map(function(h){
+    var label = hs.length>1 ? "Instagram · @"+h : "Ver no Instagram do lugar";
+    return '<a class="iglink" data-ig href="https://www.instagram.com/'+h+'/" target="_blank" rel="noopener" '+
+      'aria-label="Ver no Instagram do lugar: @'+h+' (abre em nova aba)" title="@'+h+'">'+ICON_IG+label+'</a>';
+  }).join("")+'</div>';
+}
 
 function evEnd(ev){ return ev.endDate || ev.date; }
 function matches(ev){
@@ -5181,6 +5542,7 @@ function matches(ev){
   if(f==="hoje" && !(ev.date<=TODAY && TODAY<=evEnd(ev))) return false;
   if(f==="amanha" && !(ev.date<=TOMORROW && TOMORROW<=evEnd(ev))) return false;
   if(f==="fds" && !(ev.date<=WEEKEND[1] && evEnd(ev)>=WEEKEND[0])) return false;
+  if(f==="roteiro" && !state.saved[ev.id]) return false;
   if(f==="gratis" && !ev.free) return false;
   if(f==="peruibe" && ev.region) return false;
   if(f==="regiao" && !ev.region) return false;
@@ -5208,6 +5570,9 @@ function occurrences(ev){
     if(from<WEEKEND[0]) from = WEEKEND[0];
     if(from<TODAY) from = TODAY;
     if(to>WEEKEND[1]) to = WEEKEND[1];
+  } else if(state.filter==="roteiro"){
+    /* No roteiro, evento de vários dias entra uma vez só, no próximo dia dele. */
+    from = to = from<TODAY ? TODAY : from;
   } else if(from<TODAY) from = TODAY;
   var out = [], d = from;
   while(d<=to){
@@ -5249,9 +5614,55 @@ function cardHTML(ev){
       '<div class="meta">'+ICON_PIN+'<span>'+esc(ev.place)+' — '+esc(ev.area)+'</span></div>'+
       '<p class="note">'+esc(ev.note)+'</p>'+
       '<div class="tags">'+ev.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+'</div>'+
+      igLinksHTML(ev)+
       '<div class="cardfoot"><span class="see">Ver detalhes →</span>'+
-      '<button type="button" class="heart'+saved+'" data-save="'+ev.id+'" aria-label="'+(state.saved[ev.id]?"Remover dos salvos":"Salvar, quero ir")+': '+esc(ev.title)+'" aria-pressed="'+(!!state.saved[ev.id])+'">'+ICON_HEART+'</button></div>'+
+      '<span class="footbtns">'+
+      (state.saved[ev.id]
+        ? '<a class="calbtn gcal" data-gcal href="'+esc(googleCalURL(ev, ev._occ||ev.date))+'" target="_blank" rel="noopener" '+
+          'aria-label="Adicionar ao Google Agenda: '+esc(ev.title)+' (abre em nova aba)" '+
+          'title="'+(ev.start?"Abre o Google Agenda já preenchido pra salvar":"Horário a confirmar: abre no Google Agenda como dia inteiro, sem hora inventada")+'">'+
+          ICON_CAL+'Google Agenda</a>'+
+          '<button type="button" class="calbtn ics" data-cal="'+ev.id+'" data-occ="'+(ev._occ||ev.date)+'" '+
+          'aria-label="Baixar arquivo .ics pro calendário, com lembrete: '+esc(ev.title)+'" '+
+          'title="'+(ev.start?"Baixar .ics (iPhone e outros calendários), com lembrete 2h antes":"Horário a confirmar: .ics de dia inteiro, com lembrete na véspera à noite")+'">.ics</button>'
+        : '')+
+      '<button type="button" class="heart'+saved+'" data-save="'+ev.id+'" '+
+        'aria-label="'+(state.saved[ev.id]?"Remover do meu roteiro":"Favoritar, adicionar ao meu roteiro")+': '+esc(ev.title)+'" '+
+        'title="'+(state.saved[ev.id]?"Remover do meu roteiro":"Favoritar pro meu roteiro")+'" '+
+        'aria-pressed="'+(!!state.saved[ev.id])+'">'+ICON_HEART+'</button>'+
+      '</span></div>'+
     '</div></article>';
+}
+
+/* Favoritados que ainda vão acontecer, um por evento, em ordem de dia e hora. */
+function roteiroEvents(){
+  var list = EVENTS.filter(function(ev){
+    return state.saved[ev.id] && evEnd(ev) >= TODAY;
+  }).map(function(ev){
+    var copy = {}; for(var k in ev) copy[k] = ev[k];
+    copy._occ = ev.date<TODAY ? TODAY : ev.date;
+    return copy;
+  });
+  list.sort(function(a,b){
+    if(a._occ!==b._occ) return a._occ<b._occ?-1:1;
+    if(!!a.region!==!!b.region) return a.region?1:-1;
+    return timeKey(a)-timeKey(b);
+  });
+  return list;
+}
+function roteiroBarHTML(){
+  var n = roteiroEvents().length;
+  return '<section class="roteirobar" aria-label="Meu roteiro">'+
+    '<h2>Meu roteiro</h2>'+
+    '<p>'+n+(n===1?" evento favoritado":" eventos favoritados")+
+    ', na ordem dos dias. Manda pro grupo no WhatsApp, salva evento por evento no Google Agenda '+
+    'pelo botão de cada card, ou baixa todos de uma vez em .ics — com lembrete 2h antes '+
+    '(horário a confirmar entra como dia inteiro, com lembrete na véspera à noite).</p>'+
+    '<div class="roteiroactions">'+
+      '<a class="whats" id="shareWhats" href="'+whatsShareURL()+'" target="_blank" rel="noopener">'+
+        ICON_WHATS+'Compartilhar roteiro no WhatsApp</a>'+
+      '<button type="button" class="allcal" id="calAll">'+ICON_CAL+'Baixar todos (.ics)</button>'+
+    '</div></section>';
 }
 
 function render(){
@@ -5267,17 +5678,25 @@ function render(){
   var line = document.getElementById("resultLine");
   var label = FILTERS.filter(function(f){return f.id===state.filter;})[0].label;
   line.innerHTML = list.length
-    ? "<b>"+list.length+"</b> "+(list.length===1?"evento":"eventos")+(state.filter==="tudo"&&!state.query?" na agenda":" em “"+esc(label)+"”"+(state.query?" para “"+esc(state.query)+"”":""))
+    ? "<b>"+list.length+"</b> "+(list.length===1?"evento":"eventos")+
+      (state.filter==="tudo"&&!state.query ? " na agenda"
+       : state.filter==="roteiro"&&!state.query ? " no seu roteiro"
+       : " em “"+esc(label)+"”"+(state.query?" para “"+esc(state.query)+"”":""))
     : "";
   if(!list.length){
     var hasUpcoming = EVENTS.some(function(e){ return evEnd(e) >= TODAY; });
-    agenda.innerHTML = hasUpcoming
+    agenda.innerHTML = state.filter==="roteiro" && !state.query
+      ? '<div class="empty"><h3>Seu roteiro ainda está vazio</h3>'+
+        '<p>Pra montar seu roteiro, toca no <span class="heartdemo" aria-hidden="true">♥</span> de um evento que você quer ir. '+
+        'Ele fica salvo aqui neste navegador, na ordem dos dias — aí dá pra compartilhar no WhatsApp e salvar no calendário com lembrete.</p>'+
+        '<button type="button" id="clearFilters">Ver a agenda e favoritar</button></div>'
+      : hasUpcoming
       ? '<div class="empty"><h3>Nada por aqui com esse filtro</h3>'+
         '<p>Não achamos evento combinando com a busca. Tenta outro dia ou limpa os filtros pra ver a agenda toda.</p>'+
         '<button type="button" id="clearFilters">Ver a agenda toda</button></div>'
       : '<div class="empty"><h3>Nenhum evento próximo na agenda</h3>'+
         '<p>Os eventos desta agenda já passaram e a agenda está desatualizada (última atualização em '+longDate(AGENDA_UPDATED_AT)+'). Acompanhe o <a href="https://www.instagram.com/peruibe.eventos/" target="_blank" rel="noopener">@peruibe.eventos</a> no Instagram e no Facebook pra ver as próximas datas assim que forem anunciadas.</p></div>';
-    if(!hasUpcoming) return;
+    if(!document.getElementById("clearFilters")) return;
     document.getElementById("clearFilters").addEventListener("click", function(){
       state.filter="tudo"; state.query=""; document.getElementById("search").value=""; renderChips(); render();
     });
@@ -5302,42 +5721,69 @@ function render(){
     group.push(ev);
   });
   flush();
-  agenda.innerHTML = html;
+  agenda.innerHTML = (state.filter==="roteiro" ? roteiroBarHTML() : "") + html;
+  var calAll = document.getElementById("calAll");
+  if(calAll) calAll.addEventListener("click", function(){ downloadICSList(roteiroEvents()); });
 
   agenda.querySelectorAll("[data-open]").forEach(function(el){
     el.addEventListener("click", function(e){
-      if(e.target.closest("[data-save]")) return;
+      if(e.target.closest("[data-save],[data-ig],[data-cal],[data-gcal]")) return;
       openSheet(el.getAttribute("data-open"));
     });
     el.addEventListener("keydown", function(e){
+      if(e.target.closest("[data-save],[data-ig],[data-cal],[data-gcal]")) return;
       if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openSheet(el.getAttribute("data-open")); }
     });
   });
   agenda.querySelectorAll("[data-save]").forEach(function(btn){
     btn.addEventListener("click", function(e){
       e.stopPropagation();
-      var id = btn.getAttribute("data-save");
-      state.saved[id] = !state.saved[id];
-      renderSaved(); render();
+      toggleSaved(btn.getAttribute("data-save"));
+    });
+  });
+  agenda.querySelectorAll("[data-cal]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var ev = EVENTS.filter(function(x){ return x.id===btn.getAttribute("data-cal"); })[0];
+      if(ev) downloadICS(ev, btn.getAttribute("data-occ"));
     });
   });
 }
 
 function renderSaved(){
-  var n = Object.keys(state.saved).filter(function(k){return state.saved[k];}).length;
+  var n = savedCount();
   var el = document.getElementById("savedCount");
   el.className = "savedcount"+(n?" on":"");
-  el.textContent = n ? "♥ "+n+(n===1?" salvo":" salvos") : "";
+  el.textContent = n ? "♥ "+n+" no roteiro" : "";
+  el.setAttribute("aria-label", n ? "Ver meu roteiro, "+n+(n===1?" evento favoritado":" eventos favoritados") : "Meu roteiro vazio");
+  /* Botão grande do topo acompanha a contagem de favoritados. */
+  document.getElementById("roteiroTopCount").textContent = n;
+  document.getElementById("roteiroTopHint").textContent = n
+    ? n+(n===1?" evento favoritado":" eventos favoritados")+" — toque pra ver"
+    : "Toque no ♥ de um evento pra montar o seu";
+  document.getElementById("roteiroTop").setAttribute("aria-label",
+    n ? "Meu roteiro, "+n+(n===1?" evento favoritado":" eventos favoritados")+". Ver meu roteiro"
+      : "Meu roteiro, nenhum evento favoritado ainda. Ver meu roteiro");
 }
+document.getElementById("savedCount").addEventListener("click", function(){
+  goToFilter("roteiro");
+});
+document.getElementById("roteiroTop").addEventListener("click", function(){
+  goToFilter("roteiro");
+});
 
 function renderChips(){
   document.getElementById("chips").innerHTML = FILTERS.map(function(f){
-    return '<button type="button" class="chip'+(state.filter===f.id?" active":"")+'" data-filter="'+f.id+'" aria-pressed="'+(state.filter===f.id)+'">'+f.label+'</button>';
+    var label = f.id==="roteiro" && savedCount() ? f.label+" ("+savedCount()+")" : f.label;
+    return '<button type="button" class="chip'+(state.filter===f.id?" active":"")+'" data-filter="'+f.id+'" aria-pressed="'+(state.filter===f.id)+'">'+label+'</button>';
   }).join("");
   document.querySelectorAll("[data-filter]").forEach(function(btn){
     btn.addEventListener("click", function(){
       state.filter = btn.getAttribute("data-filter");
       renderChips(); render();
+      /* O roteiro é curto: sem rolar, a pessoa cai no rodapé e não vê
+         o painel de compartilhar nem o estado vazio. */
+      if(state.filter==="roteiro") scrollToAgenda();
     });
   });
   /* Card de contagem do topo acompanha o filtro ativo. */
@@ -5346,16 +5792,17 @@ function renderChips(){
     btn.classList.toggle("active", on);
     btn.setAttribute("aria-pressed", on);
   });
+  /* Botão grande "Meu roteiro" do topo idem. */
+  var topBtn = document.getElementById("roteiroTop");
+  var roteiroOn = state.filter==="roteiro";
+  topBtn.classList.toggle("active", roteiroOn);
+  topBtn.setAttribute("aria-pressed", roteiroOn);
 }
 
 /* Clicar num card de contagem do topo (hoje / fim de semana / agenda toda):
    aplica o filtro dele, limpa a busca pra lista bater com o número do card
    e rola até os eventos, parando logo abaixo da barra de filtros fixa. */
-function goToFilter(filterId){
-  state.filter = filterId;
-  state.query = "";
-  document.getElementById("search").value = "";
-  renderChips(); render();
+function scrollToAgenda(){
   var agenda = document.getElementById("agenda");
   requestAnimationFrame(function(){
     var toolbar = document.querySelector(".toolbar");
@@ -5365,6 +5812,13 @@ function goToFilter(filterId){
     window.scrollTo({ top: Math.max(y, 0), behavior: reduced ? "auto" : "smooth" });
     agenda.focus({ preventScroll: true });
   });
+}
+function goToFilter(filterId){
+  state.filter = filterId;
+  state.query = "";
+  document.getElementById("search").value = "";
+  renderChips(); render();
+  scrollToAgenda();
 }
 document.querySelectorAll("[data-stat-filter]").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -5393,44 +5847,152 @@ function openSheet(id){
       '<p class="desc">'+esc(ev.desc)+'</p>'+
       '<div class="actions">'+
         '<a class="primary" href="'+maps+'" target="_blank" rel="noopener">Como chegar</a>'+
-        '<button type="button" id="addCal">Adicionar à agenda</button>'+
-        '<button type="button" id="sheetSave">'+(state.saved[ev.id]?"♥ Salvo":"♡ Quero ir")+'</button>'+
-        (ev.source ? '<a href="'+ev.source+'" target="_blank" rel="noopener">Post original'+(ev.handle?' · '+esc(ev.handle):'')+'</a>' : '')+
+        '<button type="button" id="sheetSave" class="'+(state.saved[ev.id]?"saved":"")+'" aria-pressed="'+(!!state.saved[ev.id])+'">'+
+          (state.saved[ev.id]?"♥ No meu roteiro":"♡ Adicionar ao roteiro")+'</button>'+
+        '<a href="'+esc(googleCalURL(ev))+'" target="_blank" rel="noopener">Google Agenda</a>'+
+        '<button type="button" id="addCal">Baixar .ics</button>'+
+        (ev.source ? '<a href="'+ev.source+'" target="_blank" rel="noopener">Post original'+(ev.handle?' · '+esc(ev.handle):'')+'</a>'
+          : igHandles(ev).map(function(h){
+              return '<a href="https://www.instagram.com/'+h+'/" target="_blank" rel="noopener">Ver no Instagram do lugar · @'+h+'</a>';
+            }).join(""))+
       '</div>'+
+      '<p class="sheetnote">'+(ev.start
+        ? 'Google Agenda abre já preenchido pra salvar, sem baixar nada. O .ics é pra iPhone e outros calendários, com lembrete 2h antes.'
+        : 'Horário ainda a confirmar: no calendário este evento entra como dia inteiro, sem hora inventada — o .ics avisa na véspera à noite. Confira o horário no perfil do lugar.')+'</p>'+
     '</div>';
   document.getElementById("overlay").classList.add("open");
   document.getElementById("closeSheet").addEventListener("click", closeSheet);
   document.getElementById("addCal").addEventListener("click", function(){ downloadICS(ev); });
   document.getElementById("sheetSave").addEventListener("click", function(){
-    state.saved[ev.id] = !state.saved[ev.id];
-    renderSaved(); render(); openSheet(id);
+    toggleSaved(ev.id);
+    openSheet(id);
   });
 }
 function closeSheet(){ document.getElementById("overlay").classList.remove("open"); }
 document.getElementById("overlay").addEventListener("click", function(e){ if(e.target===this) closeSheet(); });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
 
-function downloadICS(ev){
-  var lines;
+/* ---------- calendário: Google Agenda + .ics ---------- */
+function occDate(ev, occ){ return occ || (ev.date<TODAY ? TODAY : ev.date); }
+function compactDate(dateStr){ return dateStr.replace(/-/g,""); }
+function startDateTime(ev, occ){
+  /* "20261226T190000" no dia da ocorrência (evento de vários dias). */
+  return compactDate(occDate(ev, occ)) + ev.start.slice(8);
+}
+function addHours(dt, hours){
+  var d = new Date(Date.UTC(+dt.slice(0,4), +dt.slice(4,6)-1, +dt.slice(6,8),
+    +dt.slice(9,11)+hours, +dt.slice(11,13), +dt.slice(13,15) || 0));
+  function pad(n){ return String(n).padStart(2,"0"); }
+  return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+"T"+
+    pad(d.getUTCHours())+pad(d.getUTCMinutes())+pad(d.getUTCSeconds());
+}
+function allDayRange(ev, occ){
+  var from = occDate(ev, occ);
+  var last = (ev.endDate && ev.endDate>=from) ? ev.endDate : from;
+  return [compactDate(from), compactDate(addDays(last,1))]; /* fim exclusivo */
+}
+function eventLocation(ev){ return ev.place+", "+ev.area; }
+function eventDetails(ev){
+  return ev.desc+
+    (ev.start ? "" : "\nHorário a confirmar — confira no perfil do lugar antes de sair.")+
+    "\n\nVia Peruíbe Eventos @peruibe.eventos\nhttps://tinyurl.com/peruibeeventos";
+}
+/* Abre o Google Agenda já preenchido pra salvar, sem download.
+   Sem horário confirmado, entra como dia inteiro — nenhuma hora inventada. */
+function googleCalURL(ev, occ){
+  var dates = ev.start
+    ? startDateTime(ev, occ)+"/"+addHours(startDateTime(ev, occ),2)
+    : allDayRange(ev, occ).join("/");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE"+
+    "&text="+encodeURIComponent(ev.title)+
+    "&dates="+dates+
+    "&details="+encodeURIComponent(eventDetails(ev))+
+    "&location="+encodeURIComponent(eventLocation(ev))+
+    "&ctz=America/Sao_Paulo";
+}
+function icsEscape(s){
+  return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,")
+    .replace(/\r\n|\r|\n/g,"\\n");
+}
+function icsFold(line){
+  var out = [];
+  while(line.length > 73){ out.push(line.slice(0,73)); line = " "+line.slice(73); }
+  out.push(line);
+  return out;
+}
+function icsEventLines(ev, occ){
+  var when, trigger;
   if(ev.start){
-    var end = ev.start.slice(0,8)+"T"+String(parseInt(ev.start.slice(9,11),10)+2).padStart(2,"0")+ev.start.slice(11);
-    lines = ["DTSTART:"+ev.start,"DTEND:"+end];
+    var start = startDateTime(ev, occ);
+    when = ["DTSTART;TZID=America/Sao_Paulo:"+start,
+            "DTEND;TZID=America/Sao_Paulo:"+addHours(start,2)];
+    trigger = "-PT2H"; /* lembrete 2h antes */
   } else {
-    var d0 = (ev.date<TODAY?TODAY:ev.date).replace(/-/g,"");
-    var d1 = addDays(ev.endDate||ev.date,1).replace(/-/g,"");
-    lines = ["DTSTART;VALUE=DATE:"+d0,"DTEND;VALUE=DATE:"+d1];
+    var range = allDayRange(ev, occ);
+    when = ["DTSTART;VALUE=DATE:"+range[0], "DTEND;VALUE=DATE:"+range[1]];
+    trigger = "-PT5H"; /* dia inteiro: avisa na véspera, às 19h */
   }
-  var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Peruibe Eventos//Agenda//PT-BR","BEGIN:VEVENT",
-    "UID:"+ev.id+"@peruibe.eventos"].concat(lines).concat([
-    "SUMMARY:"+ev.title,"LOCATION:"+ev.place+", "+(ev.city||"Peruíbe")+", SP",
-    "DESCRIPTION:"+ev.desc+" (via Peruíbe Eventos @peruibe.eventos)",
-    "END:VEVENT","END:VCALENDAR"]).join("\r\n");
-  var blob = new Blob([ics], {type:"text/calendar"});
+  var url = ev.source || (igHandles(ev).length
+    ? "https://www.instagram.com/"+igHandles(ev)[0]+"/"
+    : "https://tinyurl.com/peruibeeventos");
+  return ["BEGIN:VEVENT",
+    "UID:"+ev.id+"-"+compactDate(occDate(ev, occ))+"@peruibe.eventos",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")]
+    .concat(when).concat([
+    "SUMMARY:"+icsEscape(ev.title),
+    "LOCATION:"+icsEscape(eventLocation(ev)),
+    "DESCRIPTION:"+icsEscape(eventDetails(ev)),
+    "URL:"+url,
+    "BEGIN:VALARM","ACTION:DISPLAY",
+    "DESCRIPTION:"+icsEscape("Lembrete: "+ev.title+" — "+ev.place),
+    "TRIGGER:"+trigger,
+    "END:VALARM","END:VEVENT"]);
+}
+function buildICS(list){
+  var lines = ["BEGIN:VCALENDAR","VERSION:2.0",
+    "PRODID:-//Peruibe Eventos//Agenda//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  if(list.some(function(ev){ return !!ev.start; })){
+    lines = lines.concat(["BEGIN:VTIMEZONE","TZID:America/Sao_Paulo",
+      "BEGIN:STANDARD","DTSTART:19700101T000000","TZOFFSETFROM:-0300","TZOFFSETTO:-0300",
+      "TZNAME:-03","END:STANDARD","END:VTIMEZONE"]);
+  }
+  list.forEach(function(ev){ lines = lines.concat(icsEventLines(ev, ev._occ)); });
+  lines.push("END:VCALENDAR");
+  return lines.reduce(function(all, line){ return all.concat(icsFold(line)); }, []).join("\r\n")+"\r\n";
+}
+function saveICS(list, filename){
+  var blob = new Blob([buildICS(list)], {type:"text/calendar;charset=utf-8"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = ev.id+".ics";
+  a.download = filename;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+function downloadICS(ev, occ){
+  var copy = {}; for(var k in ev) copy[k] = ev[k];
+  copy._occ = occDate(ev, occ);
+  saveICS([copy], ev.id+".ics");
+}
+function downloadICSList(list){
+  if(list.length) saveICS(list, "meu-roteiro-peruibe-eventos.ics");
+}
+
+/* ---------- compartilhar roteiro no WhatsApp ---------- */
+function whatsShareURL(){
+  var list = roteiroEvents();
+  var lines = ["*Meu roteiro em Peruíbe* 🎉"];
+  var currentDay = null;
+  list.forEach(function(ev){
+    if(ev._occ !== currentDay){
+      currentDay = ev._occ;
+      var fd = fmtDay(currentDay);
+      lines.push("", "📅 *"+WEEKDAY_FULL[dayOfWeek(currentDay)]+", "+fd.d+" de "+fd.m+"*");
+    }
+    lines.push("• "+ev.time+" — "+ev.title+" — "+ev.place+
+      (ev.region && ev.city ? " ("+ev.city+")" : ""));
+  });
+  lines.push("", "Agenda completa: https://tinyurl.com/peruibeeventos", "@peruibe.eventos");
+  return "https://wa.me/?text="+encodeURIComponent(lines.join("\n"));
 }
 
 document.getElementById("search").addEventListener("input", function(e){
@@ -5518,6 +6080,7 @@ document.addEventListener("visibilitychange", function(){
 
 renderStats();
 renderFreshness();
+renderSaved();
 renderChips();
 render();
 </script>
